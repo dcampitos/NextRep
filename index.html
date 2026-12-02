@@ -671,6 +671,8 @@ select.input option{background:#151B38;color:var(--ink)}
 .blk .bdone{font-size:12.5px;color:rgba(255,255,255,.72);padding:8px 14px 0}
 .blk .bmv{padding:0 14px 6px}
 .blk .bmv .rowx:last-child{border-bottom:0}
+
+.painrow.top{margin:12px 0 4px;border-color:rgba(255,198,83,.6)!important;background:rgba(255,198,83,.08)!important}
 </style>
 </head><body><div id="app"></div>
 <div id="sp" role="status" aria-label="Loading NextRep"><div class="sp-aur"><i></i><i></i><i></i></div><div class="sp-stack"><div class="sp-rip"><s></s><s></s><s></s><b>NR</b></div><div class="sp-word"><span class="n" style="animation-delay:250ms">N</span><span class="n" style="animation-delay:320ms">E</span><span class="n" style="animation-delay:390ms">X</span><span class="n" style="animation-delay:460ms">T</span><span style="animation-delay:530ms">R</span><span style="animation-delay:600ms">E</span><span style="animation-delay:670ms">P</span><span class="d" style="animation-delay:740ms"></span></div><div class="sp-tag">Rehab, one rep at a time</div><div class="sp-slide"></div><div class="sp-msgs"><span>Warming up…</span><span>Loading your blocks…</span><span>Ready to move</span></div></div></div><script>(function(){var s=document.getElementById("sp");if(!s)return;s.addEventListener("click",function(){s.classList.add("sp-skip")});setTimeout(function(){if(s&&s.parentNode)s.parentNode.removeChild(s)},3800)})();</script>
@@ -1602,7 +1604,7 @@ function sessionView() {
   let facts = '<span>' + esc(targetLabel(it)) + '</span><span>' + esc(c.b.place) + '</span>' + (it.weighted ? '<span>Weighted</span>' : '');
   let ctl = '';
   const loggedX = s.data[it.id];
-  const painRow = '<div class="painrow"><span>Any pain on this move?</span><button class="pbtn' + (s.feel === 'pain' ? ' on' : '') + '" data-act="painflag" aria-pressed="' + (s.feel === 'pain') + '">' + (s.feel === 'pain' ? 'Pain flagged · tap to undo' : 'Flag pain') + '</button></div>' + (s.feel === 'pain' ? painSlider(s.pain) : '');
+  const painRow = '<div class="painrow top"><span>Any pain on this move?</span><button class="pbtn' + (s.feel === 'pain' ? ' on' : '') + '" data-act="painflag" aria-pressed="' + (s.feel === 'pain') + '">' + (s.feel === 'pain' ? 'Pain flagged · tap to undo' : 'Flag pain') + '</button></div>' + (s.feel === 'pain' ? painSlider(s.pain) : '');
   if (loggedX) {
     const feelL = { easy: 'Easy', ok: 'Just right', tough: 'Tough', pain: 'Pain' };
     const res = it.unit === 'check' ? 'Ticked off' : (loggedX.sets || []).map(x => it.unit === 'sec' ? x.r + 's' : (it.weighted && x.kg ? x.r + ' × ' + x.kg + 'kg' : String(x.r))).join(', ');
@@ -1618,7 +1620,7 @@ function sessionView() {
     ctl = '<div class="sets">' + sc + '</div><div class="steps"' + (it.weighted ? '' : ' style="grid-template-columns:1fr"') + '>' +
       '<div class="step"><button data-act="adj" data-k="reps" data-d="-1" aria-label="Fewer">−</button><div><b>' + s.reps + '</b><span>' + unitLbl + '</span></div><button data-act="adj" data-k="reps" data-d="1" aria-label="More">+</button></div>' +
       (it.weighted ? '<div class="step"><button data-act="adj" data-k="kg" data-d="-2.5" aria-label="Lighter">−</button><div><b>' + s.kg + '</b><span>kg</span></div><button data-act="adj" data-k="kg" data-d="2.5" aria-label="Heavier">+</button></div>' : '') + '</div>' +
-      '<div class="actions"><button class="btn accent big block" data-act="logset">Log set ' + (s.sets.length + 1) + '</button></div>' + painRow;
+      '<div class="actions"><button class="btn accent big block" data-act="logset">Log set ' + (s.sets.length + 1) + '</button></div>';
   } else if (s.stage === 'feel') {
     const opts = [['easy', 'Easy'], ['ok', 'Just right'], ['tough', 'Tough'], ['pain', 'Pain']];
     ctl = '<div class="h2" style="margin-top:20px">How did that feel?</div><div class="feel" role="group" aria-label="How did that feel">' +
@@ -1626,14 +1628,14 @@ function sessionView() {
       (s.feel === 'pain' ? painSlider(s.pain) + '<p class="hint bad" style="margin-top:10px">Your physio will see this. Stop if it is sharp or getting worse.</p>' : '') +
       '<div class="actions"><button class="btn accent big block" data-act="nextmove">' + (lastLeft ? 'Finish block' : 'Next move') + ' ' + ic('arrow', 18) + '</button></div>';
   } else {
-    ctl = painRow + '<div class="actions"><button class="btn accent big block" data-act="nextmove">' + (lastLeft ? 'Done. Finish block' : 'Done') + ' ' + ic('check', 18) + '</button></div>';
+    ctl = '<div class="actions"><button class="btn accent big block" data-act="nextmove">' + (lastLeft ? 'Done. Finish block' : 'Done') + ' ' + ic('check', 18) + '</button></div>';
   }
   const leave = s.leave ? '<div class="leave-back" data-act="leaveback"><div class="leave-box" role="alertdialog" aria-labelledby="lvT" aria-describedby="lvD"><b id="lvT" class="disp" style="font-size:26px;display:block">Leave this block?</b><div id="lvD" class="muted" style="font-size:14px;margin:6px 0 16px">Moves you have finished are saved. Come back any time to finish the rest.</div><div class="actions" style="margin-top:0"><button class="btn" data-act="keepgoing">Keep going</button><button class="btn danger" data-act="leave">Leave</button></div></div></div>' : '';
   return '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(c.b.name) + '"><div class="wrap">' +
     '<div class="shead"><button class="icon-btn" data-act="closesession" aria-label="Close">' + ic('x', 18) + '</button><div class="t"><div class="eyebrow">' + esc(c.b.name) + '</div><div class="disp" style="font-size:20px">Move ' + (s.idx + 1) + ' of ' + n + '</div></div>' +
     (c.b.boss ? '<span class="tag boss">POWER</span>' : '') + '</div>' +
     '<div class="mhint">Pick any move to do next. ' + doneN + ' of ' + n + ' done.</div><div class="mchips" id="mchips" role="group" aria-label="Moves in this block">' + chips + '</div>' + video +
-    '<h2 class="mv-name">' + esc(it.name) + '</h2><div class="facts">' + facts + '</div>' +
+    '<h2 class="mv-name">' + esc(it.name) + '</h2><div class="facts">' + facts + '</div>' + (loggedX ? '' : painRow) +
     (it.note ? '<div class="cue"><b>' + esc(c.P.physio) + ':</b> ' + esc(it.note) + '</div>' : '') + ctl + '</div>' + leave + '</div>';
 }
 async function savePartial() {
