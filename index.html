@@ -1635,8 +1635,8 @@ function sessionView() {
     '<div class="shead"><button class="icon-btn" data-act="closesession" aria-label="Close">' + ic('x', 18) + '</button><div class="t"><div class="eyebrow">' + esc(c.b.name) + '</div><div class="disp" style="font-size:20px">Move ' + (s.idx + 1) + ' of ' + n + '</div></div>' +
     (c.b.boss ? '<span class="tag boss">POWER</span>' : '') + '</div>' +
     '<div class="mhint">Pick any move to do next. ' + doneN + ' of ' + n + ' done.</div><div class="mchips" id="mchips" role="group" aria-label="Moves in this block">' + chips + '</div>' + video +
-    '<h2 class="mv-name">' + esc(it.name) + '</h2><div class="facts">' + facts + '</div>' + (loggedX ? '' : painRow) +
-    (it.note ? '<div class="cue"><b>' + esc(c.P.physio) + ':</b> ' + esc(it.note) + '</div>' : '') + ctl + '</div>' + leave + '</div>';
+    '<h2 class="mv-name">' + esc(it.name) + '</h2><div class="facts">' + facts + '</div>' +
+    (it.note ? '<div class="cue"><b>' + esc(c.P.physio) + ':</b> ' + esc(it.note) + '</div>' : '') + (loggedX ? '' : painRow) + ctl + '</div>' + leave + '</div>';
 }
 async function savePartial() {
   const s = S.session; if (!s) return; const P = PP(); const b = blocksById(P)[s.bid]; if (!b) return;
