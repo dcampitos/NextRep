@@ -1619,7 +1619,7 @@ function sessionView() {
     const unitLbl = it.unit === 'sec' ? 'seconds' : it.unit === 'each' ? 'reps each side' : 'reps';
     ctl = '<div class="sets">' + sc + '</div><div class="steps"' + (it.weighted ? '' : ' style="grid-template-columns:1fr"') + '>' +
       '<div class="step"><button data-act="adj" data-k="reps" data-d="-1" aria-label="Fewer">−</button><div><b>' + s.reps + '</b><span>' + unitLbl + '</span></div><button data-act="adj" data-k="reps" data-d="1" aria-label="More">+</button></div>' +
-      (it.weighted ? '<div class="step"><button data-act="adj" data-k="kg" data-d="-2.5" aria-label="Lighter">−</button><div><b>' + s.kg + '</b><span>kg</span></div><button data-act="adj" data-k="kg" data-d="2.5" aria-label="Heavier">+</button></div>' : '') + '</div>' +
+      (it.weighted ? '<div class="step"><button data-act="adj" data-k="kg" data-d="-2.5" aria-label="Lighter">−</button><div><b>' + s.kg + '</b><span>kg</span></div><button data-act="adj" data-k="kg" data-d="2.5" aria-label="Heavier">+</button></div>' : '') + '</div>' + painRow +
       '<div class="actions"><button class="btn accent big block" data-act="logset">Log set ' + (s.sets.length + 1) + '</button></div>';
   } else if (s.stage === 'feel') {
     const opts = [['easy', 'Easy'], ['ok', 'Just right'], ['tough', 'Tough'], ['pain', 'Pain']];
@@ -1628,7 +1628,7 @@ function sessionView() {
       (s.feel === 'pain' ? painSlider(s.pain) + '<p class="hint bad" style="margin-top:10px">Your physio will see this. Stop if it is sharp or getting worse.</p>' : '') +
       '<div class="actions"><button class="btn accent big block" data-act="nextmove">' + (lastLeft ? 'Finish block' : 'Next move') + ' ' + ic('arrow', 18) + '</button></div>';
   } else {
-    ctl = '<div class="actions"><button class="btn accent big block" data-act="nextmove">' + (lastLeft ? 'Done. Finish block' : 'Done') + ' ' + ic('check', 18) + '</button></div>';
+    ctl = painRow + '<div class="actions"><button class="btn accent big block" data-act="nextmove">' + (lastLeft ? 'Done. Finish block' : 'Done') + ' ' + ic('check', 18) + '</button></div>';
   }
   const leave = s.leave ? '<div class="leave-back" data-act="leaveback"><div class="leave-box" role="alertdialog" aria-labelledby="lvT" aria-describedby="lvD"><b id="lvT" class="disp" style="font-size:26px;display:block">Leave this block?</b><div id="lvD" class="muted" style="font-size:14px;margin:6px 0 16px">Moves you have finished are saved. Come back any time to finish the rest.</div><div class="actions" style="margin-top:0"><button class="btn" data-act="keepgoing">Keep going</button><button class="btn danger" data-act="leave">Leave</button></div></div></div>' : '';
   return '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(c.b.name) + '"><div class="wrap">' +
@@ -1636,7 +1636,7 @@ function sessionView() {
     (c.b.boss ? '<span class="tag boss">POWER</span>' : '') + '</div>' +
     '<div class="mhint">Pick any move to do next. ' + doneN + ' of ' + n + ' done.</div><div class="mchips" id="mchips" role="group" aria-label="Moves in this block">' + chips + '</div>' + video +
     '<h2 class="mv-name">' + esc(it.name) + '</h2><div class="facts">' + facts + '</div>' +
-    (it.note ? '<div class="cue"><b>' + esc(c.P.physio) + ':</b> ' + esc(it.note) + '</div>' : '') + (loggedX ? '' : painRow) + ctl + '</div>' + leave + '</div>';
+    (it.note ? '<div class="cue"><b>' + esc(c.P.physio) + ':</b> ' + esc(it.note) + '</div>' : '') + ctl + '</div>' + leave + '</div>';
 }
 async function savePartial() {
   const s = S.session; if (!s) return; const P = PP(); const b = blocksById(P)[s.bid]; if (!b) return;
