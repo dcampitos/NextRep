@@ -551,8 +551,129 @@ select.input option{background:#151B38;color:var(--ink)}
 .level.wonly .wwin{margin-top:0;padding-top:0;border-top:0}
 .level.wonly .wl{font-size:13px}
 
+
+.brand .bn{font-weight:inherit;background:linear-gradient(135deg,#38E8DC,#9A7CFF);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.brand .sqd{background:#9A7CFF;border-radius:0;box-shadow:0 0 10px rgba(154,124,255,.7)}
+
+.dcard{margin-top:14px;padding:16px;border-radius:20px;background:var(--glass);border:1px solid var(--bd);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.dsub{font-weight:700;font-size:14px;margin:18px 0 8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.dsub small{font-weight:500;font-size:12px;color:var(--muted)}
+.dchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.dchips button{border:1px solid var(--bd);background:rgba(255,255,255,.07);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600}
+.dchips button[aria-pressed="true"]{background:var(--grad);color:#0A0E1F;border-color:transparent}
+.dtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin-bottom:6px}
+.dt{border:1px solid var(--bd);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.05)}
+.dt b{display:block;font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums}
+.dt span{font-size:11px;color:var(--muted)}
+.dsvg{display:block;width:100%;height:auto;margin-top:10px}
+.sw.msf{background:var(--alert)}
+.sw.todo{background:transparent;border:1.5px dashed var(--muted)}
+.dcmp{margin-top:6px}
+.cmp{display:grid;grid-template-columns:minmax(70px,.9fr) 2fr auto;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 2px;color:var(--ink)}
+.cmp .cn{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmp .ct{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.cmp .ct i{display:block;height:100%;border-radius:99px;background:var(--grad)}
+.cmp .ct i.low{background:var(--alert)}
+.cmp .cv{font-weight:700;font-size:14px;text-align:right;min-width:78px;font-variant-numeric:tabular-nums}
+.cmp .cv small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+
+
+
+.drbar{margin-top:14px}
+.drbar .dchips{margin:0}
+.drange{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px;margin-top:12px}
+.drange label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:600}
+.drange .input{min-width:150px;color-scheme:dark}
+.dnote{margin-top:12px;padding:12px 14px;border:1px dashed var(--bd);border-radius:16px;font-size:13px;color:var(--muted)}
+/* ===== Splash ===== */
+#sp{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0A0E1F;overflow:hidden;font-family:'Sora',system-ui,-apple-system,'Segoe UI',sans-serif;color:#EEF1FF;animation:spOut .6s 2.95s ease forwards;-webkit-tap-highlight-color:transparent}
+#sp.sp-skip{animation:spOut .35s 0s ease forwards}
+@keyframes spOut{to{opacity:0;transform:scale(1.05);filter:blur(6px);visibility:hidden;pointer-events:none}}
+#sp .sp-aur{position:absolute;inset:-20%;filter:blur(50px);opacity:.9}
+#sp .sp-aur i{position:absolute;border-radius:50%;width:70%;aspect-ratio:1}
+#sp .sp-aur i:nth-child(1){background:rgba(56,232,220,.5);left:-10%;top:-5%;animation:spD1 7s ease-in-out infinite alternate}
+#sp .sp-aur i:nth-child(2){background:rgba(154,124,255,.55);right:-15%;bottom:-5%;animation:spD2 8s ease-in-out infinite alternate}
+#sp .sp-aur i:nth-child(3){background:rgba(255,141,176,.28);left:25%;top:40%;width:45%;animation:spD1 9s ease-in-out infinite alternate-reverse}
+@keyframes spD1{to{transform:translate(18%,22%) scale(1.15)}}
+@keyframes spD2{to{transform:translate(-20%,-18%) scale(.9)}}
+#sp .sp-stack{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:22px;width:100%;padding:0 28px}
+#sp .sp-rip{position:relative;width:150px;height:150px;display:grid;place-items:center}
+#sp .sp-rip s{position:absolute;inset:22px;border-radius:50%;border:2px solid #38E8DC;opacity:0;animation:spRip 2.4s ease-out infinite}
+#sp .sp-rip s:nth-child(2){animation-delay:.8s;border-color:#9A7CFF}
+#sp .sp-rip s:nth-child(3){animation-delay:1.6s}
+@keyframes spRip{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+#sp .sp-rip b{position:relative;z-index:1;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#38E8DC,#9A7CFF);color:#0A0E1F;font-size:28px;font-weight:800;box-shadow:0 0 34px rgba(56,232,220,.5);animation:spBr 2s ease-in-out infinite}
+@keyframes spBr{50%{transform:scale(1.07)}}
+#sp .sp-word{font-weight:800;font-size:44px;letter-spacing:-.02em;display:flex;align-items:baseline;white-space:nowrap}
+#sp .sp-word span{display:inline-block;opacity:0;transform:translateY(24px) scale(.9);animation:spRise .7s cubic-bezier(.2,.9,.25,1.2) forwards}
+#sp .sp-word .n{background:linear-gradient(135deg,#38E8DC,#9A7CFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+#sp .sp-word .d{width:.17em;height:.17em;margin-left:.08em;background:#9A7CFF;border-radius:0;box-shadow:0 0 14px rgba(154,124,255,.7)}
+@keyframes spRise{to{opacity:1;transform:none}}
+#sp .sp-tag{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#B6BEE0;opacity:0;animation:spFade .8s .9s forwards}
+@keyframes spFade{to{opacity:1}}
+#sp .sp-slide{position:relative;width:100%;max-width:190px;height:4px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+#sp .sp-slide::after{content:"";position:absolute;top:0;bottom:0;width:42%;border-radius:9px;background:linear-gradient(135deg,#38E8DC,#9A7CFF);box-shadow:0 0 12px rgba(56,232,220,.5);animation:spSl 1.3s ease-in-out infinite}
+@keyframes spSl{0%{left:-45%}100%{left:105%}}
+#sp .sp-msgs{position:relative;height:18px;width:100%;margin-top:-6px;font-size:12px;color:#B6BEE0;text-align:center}
+#sp .sp-msgs span{position:absolute;left:0;right:0;opacity:0;animation:spM 2.9s linear forwards}
+#sp .sp-msgs span:nth-child(1){animation-delay:.1s}
+#sp .sp-msgs span:nth-child(2){animation-delay:.95s}
+#sp .sp-msgs span:nth-child(3){animation-delay:2.1s;animation-name:spM3}
+@keyframes spM{0%{opacity:0}6%{opacity:1}28%{opacity:1}34%,100%{opacity:0}}
+@keyframes spM3{0%{opacity:0}10%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#sp .sp-aur i,#sp .sp-rip s,#sp .sp-rip b,#sp .sp-slide::after{animation:none}#sp{animation-duration:.4s;animation-delay:1.2s}}
+
+/* ===== Pain scale ===== */
+.pslide{--pc:#FFBE4F;margin-top:12px;padding:14px 14px 12px;border:1px solid var(--bd);background:var(--glass);border-radius:20px}
+.pslide .ptop{display:flex;align-items:baseline;gap:8px}
+.pslide .pv{font:800 38px/1 var(--body);color:var(--pc)}
+.pslide .pw{font-size:13.5px;font-weight:600;color:var(--muted)}
+.prange{-webkit-appearance:none;appearance:none;display:block;width:100%;height:14px;border-radius:999px;margin:14px 0 8px;background:linear-gradient(90deg,#FFE27A 0%,#FFBE4F 28%,#FF8A3D 55%,#F4473F 80%,#CC1F3A 100%);outline:none;border:0;padding:0}
+.prange::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:34px;height:34px;border-radius:50%;background:var(--pc);border:4px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.55);cursor:grab}
+.prange::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--pc);border:4px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.55);cursor:grab}
+.prange:focus-visible{outline:2px solid #fff;outline-offset:6px}
+.pscale{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--muted);padding:0 2px}
+.pends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.pchip{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.sw.pain{background:linear-gradient(90deg,#FFE27A,#FF8A3D,#CC1F3A)!important}
+.dd .pn{min-width:16px;height:16px;padding:0 2px;font-size:10px;font-weight:800;border-radius:999px}
+.pex{display:grid;gap:12px;margin-top:12px}
+.pexr .pt{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-weight:700;font-size:14px}
+.pexr .pt span{font-size:12.5px;font-weight:600;color:var(--muted)}
+.pexr .ptrack{position:relative;height:12px;border-radius:999px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden}
+.pexr .pfill{position:absolute;left:0;top:0;bottom:0;border-radius:999px}
+.pexr .pavg{position:absolute;top:-2px;bottom:-2px;width:3px;background:#fff;border-radius:2px}
+.pgrad{height:8px;border-radius:999px;background:linear-gradient(90deg,#FFE27A,#FFBE4F 28%,#FF8A3D 55%,#F4473F 80%,#CC1F3A);margin-top:12px}
+
+/* ===== Modal top action bar ===== */
+.mbar{position:sticky;top:-18px;z-index:3;display:flex;gap:8px;margin:-18px -16px 14px;padding:12px 16px;background:#10162F;border-bottom:1px solid var(--bd);border-radius:26px 26px 0 0}
+.mbar .btn{flex:1 1 0;min-width:0;min-height:44px;padding:0 8px;font-size:13.5px;white-space:nowrap;justify-content:center}
+
+.mbar .btn{white-space:normal;line-height:1.15;padding:6px 6px;overflow-wrap:anywhere;text-align:center;font-size:13px}
+.mbar .btn:first-child{flex:.7 1 0}
+.flag.wrapf{display:block;white-space:normal;border-radius:16px;line-height:1.4;padding:8px 12px}
+
+.pchip{line-height:1.3!important;min-height:0!important;height:auto!important;padding:3px 9px!important;vertical-align:middle;margin-left:4px}
+
+/* ===== Video required prompts ===== */
+.input.needv{border-color:#FFC653!important;box-shadow:0 0 0 1px #FFC653 inset}
+.hint.need{color:#FFC653;font-size:12.5px;font-weight:600;margin-top:5px}
+.vidask{margin:14px 0 0;padding:14px;border:1.5px solid #FFC653;border-radius:18px;background:rgba(255,198,83,.08)}
+.vidask b{display:block;font-size:15px}
+.vidask .vm{font-size:13.5px;margin-top:4px;color:var(--muted)}
+
+/* ===== Block cards ===== */
+.blk{margin-top:18px;border:1px solid var(--bd);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.03)}
+.blk .bh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(90deg,rgba(0,214,201,.26),rgba(124,92,255,.28));border-bottom:1px solid var(--bd)}
+.blk.done .bh{background:linear-gradient(90deg,rgba(0,214,201,.45),rgba(124,92,255,.35))}
+.blk .bk{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.blk .bt{font:800 19px/1.2 var(--body);margin-top:2px}
+.blk .bdone{font-size:12.5px;color:rgba(255,255,255,.72);padding:8px 14px 0}
+.blk .bmv{padding:0 14px 6px}
+.blk .bmv .rowx:last-child{border-bottom:0}
 </style>
 </head><body><div id="app"></div>
+<div id="sp" role="status" aria-label="Loading NextRep"><div class="sp-aur"><i></i><i></i><i></i></div><div class="sp-stack"><div class="sp-rip"><s></s><s></s><s></s><b>NR</b></div><div class="sp-word"><span class="n" style="animation-delay:250ms">N</span><span class="n" style="animation-delay:320ms">E</span><span class="n" style="animation-delay:390ms">X</span><span class="n" style="animation-delay:460ms">T</span><span style="animation-delay:530ms">R</span><span style="animation-delay:600ms">E</span><span style="animation-delay:670ms">P</span><span class="d" style="animation-delay:740ms"></span></div><div class="sp-tag">Rehab, one rep at a time</div><div class="sp-slide"></div><div class="sp-msgs"><span>Warming up…</span><span>Loading your blocks…</span><span>Ready to move</span></div></div></div><script>(function(){var s=document.getElementById("sp");if(!s)return;s.addEventListener("click",function(){s.classList.add("sp-skip")});setTimeout(function(){if(s&&s.parentNode)s.parentNode.removeChild(s)},3800)})();</script>
 <div id="modal"></div>
 <div id="overlay"></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -613,7 +734,7 @@ const V = {
 };
 
 /* plans bundled into the hosted build, added to the store the first time it opens */
-const SEED_PLANS = [{"id":"chri-c124","code":"CHRI-C124","name":"Christian","age":"","injury":"ACL reconstruction + meniscus repair (Dr Chidiak)","goal":"Intro to change of direction. Progress running. Deceleration and landing.","physio":"Ali Nazaryan","note":"Slow and controlled. Mind to muscle connect. Pain-free range of motion.","appointment":"","started":"2026-06-01","blocks":[{"id":"b_a2k9lh","name":"General Mobility","type":"mobility","place":"Home","boss":false,"items":[{"id":"i_jhz8l0","name":"Foam roll: calves, hamstrings, quads, mid back","sets":1,"reps":1,"unit":"check","weighted":false,"video":"","note":"","target":"3 minutes"},{"id":"i_clun0a","name":"Trigger point ball: glutes","sets":1,"reps":1,"unit":"check","weighted":false,"video":"","note":"","target":"1 minute each side"},{"id":"i_8o6w4i","name":"Seated hip 90/90s","sets":1,"reps":10,"unit":"check","weighted":false,"video":"","note":"","target":"10 each way"},{"id":"i_m0dv1n","name":"Lumbar rotations","sets":1,"reps":10,"unit":"check","weighted":false,"video":"","note":"","target":"10 each way"},{"id":"i_ua1gfo","name":"Scorpions","sets":1,"reps":10,"unit":"check","weighted":false,"video":"","note":"","target":"10 each way"},{"id":"i_noma2p","name":"Bow and arrows","sets":1,"reps":10,"unit":"check","weighted":false,"video":"","note":"","target":"10 each side"},{"id":"i_9ucom2","name":"Half kneeling hip flexor","sets":1,"reps":10,"unit":"check","weighted":false,"video":"","note":"","target":"10 each side"},{"id":"i_4rgzek","name":"Half kneeling hip flexor + thoracic rotation","sets":1,"reps":10,"unit":"check","weighted":false,"video":"","note":"","target":"10 each side"}]},{"id":"b_9j2uu4","name":"Quad Activation","type":"strength","place":"Gym","boss":false,"items":[{"id":"i_q4htx8","name":"Quad TKE","sets":2,"reps":10,"unit":"reps","weighted":false,"video":"https://www.youtube.com/shorts/CU7Fn11YMTw","note":"Slow and controlled. Squeeze at the top.","target":""}]},{"id":"b_pt991o","name":"Glute Work","type":"strength","place":"Home","boss":false,"items":[{"id":"i_2eaepq","name":"Glute bridges","sets":3,"reps":15,"unit":"reps","weighted":false,"video":"https://www.youtube.com/watch?v=w1f8BAAzBik","note":"Mind to muscle. Feel the glute switch on.","target":""},{"id":"i_znzue1","name":"Lunge + rotation","sets":2,"reps":20,"unit":"reps","weighted":false,"video":"https://www.youtube.com/watch?v=DDGcVlb2cAo","note":"","target":""},{"id":"i_wyuw9p","name":"Standing banded fire hydrants","sets":2,"reps":10,"unit":"reps","weighted":false,"video":"https://www.youtube.com/watch?v=XuspWE0QtDc","note":"","target":""}]},{"id":"b_0x7nfy","name":"Gym Rehab 1","type":"strength","place":"Gym","boss":false,"items":[{"id":"i_sbo8ln","name":"Single leg squat","sets":2,"reps":10,"unit":"fatigue","weighted":false,"video":"https://www.youtube.com/watch?v=8twCe4C0c1c","note":"Pain-free range only.","target":""},{"id":"i_qdsspc","name":"BB, DB or KB squat","sets":3,"reps":15,"unit":"reps","weighted":true,"video":"https://www.youtube.com/shorts/yTDROg8zZsU","note":"","target":""},{"id":"i_dsstlm","name":"SL hamstring curl","sets":2,"reps":15,"unit":"reps","weighted":true,"video":"","note":"Right leg.","target":""},{"id":"i_zyth3q","name":"Standing calf raise","sets":3,"reps":15,"unit":"reps","weighted":true,"video":"","note":"","target":""},{"id":"i_rseseb","name":"BB RDL","sets":2,"reps":8,"unit":"reps","weighted":true,"video":"https://www.youtube.com/shorts/5rIqP63yWFg","note":"","target":""},{"id":"i_qa6x6c","name":"DL or SL leg press","sets":2,"reps":10,"unit":"reps","weighted":true,"video":"https://www.youtube.com/shorts/LbKwZIbVYZI","note":"","target":""}]},{"id":"b_zt9n82","name":"Gym Rehab 2","type":"strength","place":"Gym","boss":false,"items":[{"id":"i_g9x00h","name":"Single leg squat","sets":2,"reps":10,"unit":"fatigue","weighted":false,"video":"https://www.youtube.com/watch?v=8twCe4C0c1c","note":"Pain-free range only.","target":""},{"id":"i_ttfbs6","name":"Leg extension","sets":3,"reps":15,"unit":"reps","weighted":true,"video":"https://www.youtube.com/shorts/t8--Y-pjTmg","note":"Slow and controlled. Squeeze at the top.","target":""},{"id":"i_60eu1n","name":"SL hamstring curl","sets":3,"reps":15,"unit":"reps","weighted":true,"video":"https://www.youtube.com/shorts/lGNeJsdqJwg","note":"","target":""},{"id":"i_0bliy8","name":"SL hamstring bridge","sets":2,"reps":10,"unit":"reps","weighted":false,"video":"https://www.youtube.com/shorts/Cpc9qjU8tEY","note":"","target":""},{"id":"i_ixb1tl","name":"Seated calf raise","sets":3,"reps":10,"unit":"reps","weighted":true,"video":"https://www.youtube.com/shorts/Odcas5T4kLM","note":"","target":""},{"id":"i_5wpcuo","name":"B stance RDL","sets":2,"reps":8,"unit":"reps","weighted":true,"video":"https://www.youtube.com/watch?v=fmOIiortcZ0","note":"","target":""}]},{"id":"b_t0vasp","name":"Balance","type":"balance","place":"Home","boss":false,"items":[{"id":"i_o94ara","name":"Single leg balance","sets":3,"reps":20,"unit":"sec","weighted":false,"video":"https://www.youtube.com/shorts/GcRZU-kCh_Y","note":"","target":""},{"id":"i_1maj2s","name":"Y-balance","sets":2,"reps":20,"unit":"sec","weighted":false,"video":"https://www.youtube.com/shorts/IJgau74nHpI","note":"","target":""}]},{"id":"b_3mthqc","name":"Intro to Plyos","type":"plyo","place":"Gym","boss":true,"items":[{"id":"i_fesrao","name":"SL pogos, no band","sets":2,"reps":20,"unit":"reps","weighted":false,"video":"","note":"","target":""},{"id":"i_rx8s2m","name":"Tall to shorts into 1 leg","sets":2,"reps":5,"unit":"reps","weighted":false,"video":"https://www.youtube.com/watch?v=ECTATQRPF0E","note":"Quiet landing.","target":""},{"id":"i_61ibfu","name":"Double leg landing off a box","sets":2,"reps":5,"unit":"reps","weighted":false,"video":"","note":"Quiet landing.","target":""},{"id":"i_ogw3oc","name":"Double leg jump onto box (30 cm or higher)","sets":2,"reps":5,"unit":"reps","weighted":false,"video":"","note":"","target":""},{"id":"i_8eg01h","name":"Banded decel","sets":4,"reps":4,"unit":"reps","weighted":false,"video":"","note":"","target":""}]},{"id":"b_xa68ox","name":"Running","type":"run","place":"Outside","boss":false,"items":[{"id":"i_gztnzo","name":"Wall switch","sets":5,"reps":5,"unit":"each","weighted":false,"video":"https://www.youtube.com/shorts/0okNjOq6AB4","note":"","target":""},{"id":"i_7cq5mh","name":"A-skips","sets":2,"reps":10,"unit":"each","weighted":false,"video":"https://www.youtube.com/watch?v=-O9H15yVc8s","note":"","target":""},{"id":"i_ntu0ar","name":"Progress run","sets":1,"reps":1,"unit":"check","weighted":false,"video":"","note":"","target":"As set by your physio"}]},{"id":"b_oa30at","name":"Recovery","type":"recovery","place":"Home","boss":false,"items":[{"id":"i_mpbvoy","name":"Easy walk, swim or bike","sets":1,"reps":1,"unit":"check","weighted":false,"video":"","note":"","target":"Active recovery"},{"id":"i_3w5x5e","name":"Foam roll and massage","sets":1,"reps":1,"unit":"check","weighted":false,"video":"","note":"","target":""},{"id":"i_kwbsc1","name":"Prioritise sleep and nutrition","sets":1,"reps":1,"unit":"check","weighted":false,"video":"","note":"","target":""}]}],"weeks":{"2026-11-02":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]},"2026-11-09":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]},"2026-11-16":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]},"2026-11-23":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]},"2026-11-30":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]},"2026-12-07":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]},"2026-12-14":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]},"2026-12-21":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]},"2026-12-28":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]},"2027-01-04":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]},"2027-01-11":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]},"2027-01-18":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]}},"painReviewedAt":0,"sample":false,"createdAt":1793702256557,"physioEmail":"ali@drfit.com.au"}];
+const SEED_PLANS = [{"id":"chri-c124","code":"CHRI-C124","name":"Christian","age":"","injury":"ACL reconstruction + meniscus repair (Dr Chidiak)","goal":"Intro to change of direction. Progress running. Deceleration and landing.","physio":"Ali Nazaryan","note":"Slow and controlled. Mind to muscle connect. Pain-free range of motion.","appointment":"","started":"2026-06-01","blocks":[{"boss":false,"id":"b_a2k9lh","name":"General Mobility","place":"Home","type":"mobility","items":[{"id":"i_jhz8l0","name":"Foam roll: calves, hamstrings, quads, mid back","note":"","reps":1,"sets":1,"target":"3 minutes","unit":"check","video":"","weighted":false},{"id":"i_clun0a","name":"Trigger point ball: glutes","note":"","reps":1,"sets":1,"target":"1 minute each side","unit":"check","video":"","weighted":false},{"id":"i_8o6w4i","name":"Seated hip 90/90s","note":"","reps":10,"sets":1,"target":"10 each way","unit":"check","video":"","weighted":false},{"id":"i_m0dv1n","name":"Lumbar rotations","note":"","reps":10,"sets":1,"target":"10 each way","unit":"check","video":"","weighted":false},{"id":"i_ua1gfo","name":"Scorpions","note":"","reps":10,"sets":1,"target":"10 each way","unit":"check","video":"","weighted":false},{"id":"i_noma2p","name":"Bow and arrows","note":"","reps":10,"sets":1,"target":"10 each side","unit":"check","video":"","weighted":false},{"id":"i_9ucom2","name":"Half kneeling hip flexor","note":"","reps":10,"sets":1,"target":"10 each side","unit":"check","video":"","weighted":false},{"id":"i_4rgzek","name":"Half kneeling hip flexor + thoracic rotation","note":"","reps":10,"sets":1,"target":"10 each side","unit":"check","video":"","weighted":false}]},{"boss":false,"id":"b_9j2uu4","name":"Quad Activation","place":"Gym","type":"strength","items":[{"id":"i_q4htx8","name":"Quad TKE","note":"Slow and controlled. Squeeze at the top.","reps":10,"sets":2,"target":"","unit":"reps","video":"https://www.youtube.com/shorts/CU7Fn11YMTw","weighted":false}]},{"boss":false,"id":"b_pt991o","name":"Glute Work","place":"Home","type":"strength","items":[{"id":"i_2eaepq","name":"Glute bridges","note":"Mind to muscle. Feel the glute switch on.","reps":15,"sets":3,"target":"","unit":"reps","video":"https://www.youtube.com/watch?v=w1f8BAAzBik","weighted":false},{"id":"i_znzue1","name":"Lunge + rotation","note":"","reps":20,"sets":2,"target":"","unit":"reps","video":"https://www.youtube.com/watch?v=DDGcVlb2cAo","weighted":false},{"id":"i_wyuw9p","name":"Standing banded fire hydrants","note":"","reps":10,"sets":2,"target":"","unit":"reps","video":"https://www.youtube.com/watch?v=XuspWE0QtDc","weighted":false}]},{"boss":false,"id":"b_0x7nfy","name":"Gym Rehab 1","place":"Gym","type":"strength","items":[{"id":"i_sbo8ln","name":"Single leg squat","note":"Pain-free range only.","reps":10,"sets":2,"target":"","unit":"fatigue","video":"https://www.youtube.com/watch?v=8twCe4C0c1c","weighted":false},{"id":"i_qdsspc","name":"BB, DB or KB squat","note":"","reps":15,"sets":3,"target":"","unit":"reps","video":"https://www.youtube.com/shorts/yTDROg8zZsU","weighted":true},{"id":"i_dsstlm","name":"SL hamstring curl","note":"Right leg.","reps":15,"sets":2,"target":"","unit":"reps","video":"","weighted":true},{"id":"i_zyth3q","name":"Standing calf raise","note":"","reps":15,"sets":3,"target":"","unit":"reps","video":"","weighted":true},{"id":"i_rseseb","name":"BB RDL","note":"","reps":8,"sets":2,"target":"","unit":"reps","video":"https://www.youtube.com/shorts/5rIqP63yWFg","weighted":true},{"id":"i_qa6x6c","name":"DL or SL leg press","note":"","reps":10,"sets":2,"target":"","unit":"reps","video":"https://www.youtube.com/shorts/LbKwZIbVYZI","weighted":true}]},{"boss":false,"id":"b_zt9n82","name":"Gym Rehab 2","place":"Gym","type":"strength","items":[{"id":"i_g9x00h","name":"Single leg squat","note":"Pain-free range only.","reps":10,"sets":2,"target":"","unit":"fatigue","video":"https://www.youtube.com/watch?v=8twCe4C0c1c","weighted":false},{"id":"i_ttfbs6","name":"Leg extension","note":"Slow and controlled. Squeeze at the top.","reps":15,"sets":3,"target":"","unit":"reps","video":"https://www.youtube.com/shorts/t8--Y-pjTmg","weighted":true},{"id":"i_60eu1n","name":"SL hamstring curl","note":"","reps":15,"sets":3,"target":"","unit":"reps","video":"https://www.youtube.com/shorts/lGNeJsdqJwg","weighted":true},{"id":"i_0bliy8","name":"SL hamstring bridge","note":"","reps":10,"sets":2,"target":"","unit":"reps","video":"https://www.youtube.com/shorts/Cpc9qjU8tEY","weighted":false},{"id":"i_ixb1tl","name":"Seated calf raise","note":"","reps":10,"sets":3,"target":"","unit":"reps","video":"https://www.youtube.com/shorts/Odcas5T4kLM","weighted":true},{"id":"i_5wpcuo","name":"B stance RDL","note":"","reps":8,"sets":2,"target":"","unit":"reps","video":"https://www.youtube.com/watch?v=fmOIiortcZ0","weighted":true}]},{"boss":false,"id":"b_t0vasp","name":"Balance","place":"Home","type":"balance","items":[{"id":"i_o94ara","name":"Single leg balance","note":"","reps":20,"sets":3,"target":"","unit":"sec","video":"https://www.youtube.com/shorts/GcRZU-kCh_Y","weighted":false},{"id":"i_1maj2s","name":"Y-balance","note":"","reps":20,"sets":2,"target":"","unit":"sec","video":"https://www.youtube.com/shorts/IJgau74nHpI","weighted":false}]},{"boss":true,"id":"b_3mthqc","name":"Intro to Plyos","place":"Gym","type":"plyo","items":[{"id":"i_fesrao","name":"SL pogos, no band","note":"","reps":20,"sets":2,"target":"","unit":"reps","video":"","weighted":false},{"id":"i_rx8s2m","name":"Tall to shorts into 1 leg","note":"Quiet landing.","reps":5,"sets":2,"target":"","unit":"reps","video":"https://www.youtube.com/watch?v=ECTATQRPF0E","weighted":false},{"id":"i_61ibfu","name":"Double leg landing off a box","note":"Quiet landing.","reps":5,"sets":2,"target":"","unit":"reps","video":"","weighted":false},{"id":"i_ogw3oc","name":"Double leg jump onto box (30 cm or higher)","note":"","reps":5,"sets":2,"target":"","unit":"reps","video":"","weighted":false},{"id":"i_8eg01h","name":"Banded decel","note":"","reps":4,"sets":4,"target":"","unit":"reps","video":"","weighted":false}]},{"boss":false,"id":"b_xa68ox","name":"Running","place":"Outside","type":"run","items":[{"id":"i_gztnzo","name":"Wall switch","note":"","reps":5,"sets":5,"target":"","unit":"each","video":"https://www.youtube.com/shorts/0okNjOq6AB4","weighted":false},{"id":"i_7cq5mh","name":"A-skips","note":"","reps":10,"sets":2,"target":"","unit":"each","video":"https://www.youtube.com/watch?v=-O9H15yVc8s","weighted":false},{"id":"i_ntu0ar","name":"Progress run","note":"","reps":1,"sets":1,"target":"As set by your physio","unit":"check","video":"","weighted":false}]},{"boss":false,"id":"b_oa30at","name":"Recovery","place":"Home","type":"recovery","items":[{"id":"i_mpbvoy","name":"Easy walk, swim or bike","note":"","reps":1,"sets":1,"target":"Active recovery","unit":"check","video":"","weighted":false},{"id":"i_3w5x5e","name":"Foam roll and massage","note":"","reps":1,"sets":1,"target":"","unit":"check","video":"","weighted":false},{"id":"i_kwbsc1","name":"Prioritise sleep and nutrition","note":"","reps":1,"sets":1,"target":"","unit":"check","video":"","weighted":false}]},{"boss":false,"id":"b_cod001","name":"COD Mechanics","place":"Gym","type":"strength","items":[{"id":"i_cod01","name":"COD Mechanics 1","note":"1 round x 10 reps.","reps":10,"sets":1,"target":"","unit":"reps","video":"https://www.youtube.com/watch?v=VGjaWMGSVKc","weighted":false},{"id":"i_cod02","name":"COD Mechanics 2","note":"1 round x 10 reps.","reps":10,"sets":1,"target":"","unit":"reps","video":"https://www.youtube.com/watch?v=6HLcNOTFT04","weighted":false},{"id":"i_cod03","name":"COD Mechanics 3","note":"1 round x 10 reps.","reps":10,"sets":1,"target":"","unit":"reps","video":"https://www.youtube.com/watch?v=Ned7ZzoqUeg","weighted":false},{"id":"i_cod04","name":"COD Mechanics 4","note":"1 round x 10 reps.","reps":10,"sets":1,"target":"","unit":"reps","video":"https://www.youtube.com/watch?v=BlxrLLrCkFU","weighted":false}]},{"boss":false,"id":"b_leg_q","name":"Quad Activation (3 months)","place":"Gym","type":"strength","items":[{"id":"i_lq1","name":"Quad TKE","note":"Slow and controlled. Squeeze at the top.","reps":10,"sets":2,"target":"","unit":"reps","video":"https://www.youtube.com/shorts/CU7Fn11YMTw","weighted":false},{"id":"i_lq2","name":"Spanish squat","note":"","reps":15,"sets":2,"target":"","unit":"reps","video":"","weighted":false},{"id":"i_lq3","name":"Inner range quad","note":"","reps":10,"sets":2,"target":"","unit":"reps","video":"","weighted":false},{"id":"i_lq4","name":"Wall squat","note":"","reps":20,"sets":1,"target":"","unit":"sec","video":"","weighted":false}]},{"boss":false,"id":"b_leg_g","name":"Glute Work (3 months)","place":"Home","type":"strength","items":[{"id":"i_lg1","name":"Glute bridges","note":"Mind to muscle. Feel the glute switch on.","reps":15,"sets":3,"target":"","unit":"reps","video":"https://www.youtube.com/watch?v=w1f8BAAzBik","weighted":false},{"id":"i_lg2","name":"Lock clam","note":"","reps":25,"sets":2,"target":"","unit":"reps","video":"","weighted":false},{"id":"i_lg3","name":"Standing banded fire hydrants","note":"","reps":10,"sets":2,"target":"","unit":"reps","video":"https://www.youtube.com/watch?v=XuspWE0QtDc","weighted":false}]},{"boss":false,"id":"b_leg_2","name":"Gym Rehab 2 (3 months)","place":"Gym","type":"strength","items":[{"id":"i_l21","name":"Single leg squat","note":"Pain-free range only.","reps":10,"sets":2,"target":"","unit":"fatigue","video":"https://www.youtube.com/watch?v=8twCe4C0c1c","weighted":false},{"id":"i_l22","name":"Leg extension","note":"","reps":15,"sets":3,"target":"","unit":"reps","video":"https://www.youtube.com/shorts/t8--Y-pjTmg","weighted":true},{"id":"i_l23","name":"Hamstring curl","note":"","reps":15,"sets":3,"target":"","unit":"reps","video":"","weighted":true},{"id":"i_l24","name":"DL or SL hamstring bridge","note":"","reps":10,"sets":2,"target":"","unit":"reps","video":"","weighted":false},{"id":"i_l25","name":"Seated calf raise","note":"","reps":10,"sets":3,"target":"","unit":"reps","video":"https://www.youtube.com/shorts/Odcas5T4kLM","weighted":true}]},{"boss":true,"id":"b_leg_p","name":"Intro to Plyos (3 months)","place":"Gym","type":"plyo","items":[{"id":"i_lp1","name":"Banded SL pogos","note":"Straight knee. Don't let the heel touch the floor.","reps":20,"sets":2,"target":"","unit":"reps","video":"","weighted":false},{"id":"i_lp2","name":"SL pogos, no band","note":"Straight knee. Don't let the heel touch the floor.","reps":20,"sets":1,"target":"","unit":"reps","video":"","weighted":false},{"id":"i_lp3","name":"Tall to shorts","note":"Quiet landing.","reps":5,"sets":5,"target":"","unit":"reps","video":"","weighted":false}]}],"weeks":{"2026-11-02":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]},"2026-11-09":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]},"2026-11-16":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]},"2026-11-23":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]},"2026-11-30":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_cod001","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_cod001","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_cod001","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]},"2026-12-07":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_cod001","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_cod001","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_cod001","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]},"2026-12-14":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_cod001","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_cod001","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_cod001","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]},"2026-12-21":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_cod001","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_cod001","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_cod001","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]},"2026-12-28":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_cod001","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_cod001","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_cod001","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]},"2027-01-04":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_cod001","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_cod001","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_cod001","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]},"2027-01-11":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_cod001","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_cod001","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_cod001","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]},"2027-01-18":{"d0":["b_a2k9lh","b_9j2uu4","b_pt991o","b_3mthqc","b_0x7nfy"],"d1":["b_a2k9lh","b_cod001","b_t0vasp","b_xa68ox"],"d2":["b_a2k9lh","b_pt991o","b_3mthqc","b_zt9n82"],"d3":["b_oa30at"],"d4":["b_a2k9lh","b_cod001","b_pt991o","b_zt9n82"],"d5":["b_a2k9lh","b_cod001","b_t0vasp","b_3mthqc","b_xa68ox"],"d6":["b_oa30at"]}},"painReviewedAt":0,"sample":false,"createdAt":1793702256557,"physioEmail":"ali@drfit.com.au"}];
 
 /* ===== program template: ACL rebuild, weeks 16 to 20 (from the physio's PDF) ===== */
 function mv(name, sets, reps, unit, o) {
@@ -741,7 +862,7 @@ function sampleLog(plan, now) {
         const n = it.unit === 'check' ? 0 : it.sets;
         for (let s = 0; s < n; s++) sets.push({ r: it.reps, kg: it.weighted ? 20 + (12 - back) : 0 });
         const pain = back === 5 && it.name === 'Leg extension';
-        items[it.id] = { sets: sets, feel: pain ? 'pain' : 'ok', pain: pain };
+        items[it.id] = { sets: sets, feel: pain ? 'pain' : 'ok', pain: pain, lvl: pain ? 7 : 0 };
       });
       if (!log[ds]) log[ds] = {};
       log[ds][b.id] = { done: true, at: d.getTime() + 12 * 3600 * 1000, xp: blockXp(b), boss: !!b.boss, items: items };
@@ -886,6 +1007,39 @@ function repsLogged(P) {
   }));
   return n;
 }
+const PAIN_COL = ['', '#FFE27A', '#FFD661', '#FFC653', '#FFB04A', '#FF9A42', '#FF8340', '#FF6A40', '#F4513F', '#E83A3F', '#CC1F3A'];
+function painCol(n) { return n ? PAIN_COL[Math.max(1, Math.min(10, Math.round(n)))] : '#FF9A42'; }
+function painInk(n) { return n >= 9 ? '#fff' : '#0A0E1F'; }
+function painWord(n) { return !n ? 'Not rated' : n <= 3 ? 'Mild' : n <= 6 ? 'Moderate' : n <= 8 ? 'Strong' : 'Severe'; }
+function painChip(n) { return '<span class="pchip" style="background:' + painCol(n) + ';color:' + painInk(n) + '">' + (n ? 'Pain ' + n + '/10' : 'Pain') + '</span>'; }
+function painSlider(v) {
+  v = v || 5; let nums = ''; for (let i = 1; i <= 10; i++) nums += '<span>' + i + '</span>';
+  return '<div class="pslide" style="--pc:' + painCol(v) + '"><div class="ptop"><b class="pv">' + v + '</b><span class="pw">/10 · ' + painWord(v) + '</span></div>' +
+    '<input class="prange" type="range" min="1" max="10" step="1" value="' + v + '" data-pain="1" aria-label="Pain level from 1 to 10">' +
+    '<div class="pscale" aria-hidden="true">' + nums + '</div><div class="pends"><span>Mild</span><span>Worst pain</span></div></div>';
+}
+function dashPain(ids, days) {
+  if (!ids.length) return '';
+  const sel = (S.dashSel && ids.indexOf(S.dashSel) >= 0) ? S.dashSel : 'all';
+  const use = sel === 'all' ? ids : [sel];
+  const a = dstr(days[0]), z = dstr(days[days.length - 1]); const g = {};
+  use.forEach(id => { const P = PP(id); painFlags(P).forEach(f => {
+    if (f.ds < a || f.ds > z) return;
+    const o = g[f.move] = g[f.move] || { n: 0, max: 0, sum: 0, rated: 0, who: {} };
+    o.n++; if (f.lvl) { o.rated++; o.sum += f.lvl; o.max = Math.max(o.max, f.lvl); } o.who[P.name] = 1;
+  }); });
+  const rows = Object.keys(g).map(k => Object.assign({ name: k }, g[k])).sort((x, y) => y.max - x.max || (y.sum / (y.rated || 1)) - (x.sum / (x.rated || 1)) || y.n - x.n).slice(0, 12);
+  let body;
+  if (!rows.length) body = '<div class="muted" style="font-size:14px;margin-top:8px">No pain flagged in this date range.</div>';
+  else body = '<div class="pex">' + rows.map(r => {
+    const avg = r.rated ? Math.round(r.sum / r.rated * 10) / 10 : 0; const who = Object.keys(r.who);
+    const sub = (r.max ? 'Peak ' + r.max + '/10 · avg ' + avg : 'Not rated') + ' · ' + r.n + ' flag' + (r.n === 1 ? '' : 's');
+    return '<div class="pexr" title="' + esc(r.name + ': ' + sub) + '"><div class="pt"><b>' + esc(r.name) + '</b><span>' + esc(sub) + '</span></div>' +
+      '<div class="ptrack"><div class="pfill" style="width:' + (r.max ? r.max * 10 : 100) + '%;background:' + painCol(r.max) + (r.max ? '' : ';opacity:.45') + '"></div>' + (avg ? '<i class="pavg" style="left:calc(' + avg * 10 + '% - 1px)"></i>' : '') + '</div>' +
+      (sel === 'all' && who.length ? '<div class="muted" style="font-size:12px;margin-top:3px">' + esc(who.slice(0, 3).join(', ')) + (who.length > 3 ? ' +' + (who.length - 3) : '') + '</div>' : '') + '</div>';
+  }).join('') + '</div><div class="pgrad"></div><div class="pends"><span>1 mild</span><span>10 worst</span></div><div class="muted" style="font-size:12px;margin-top:6px">Bar is the highest rating. White tick is the average. Only moves with a pain flag are listed.</div>';
+  return '<div class="dcard" style="margin-top:14px"><div class="disp" style="font-size:22px">Pain by exercise</div><div class="muted" style="font-size:13px">' + dashFmt(days[0], 1) + ' to ' + dashFmt(days[days.length - 1], 1) + '</div>' + body + '</div>';
+}
 function painFlags(P) {
   const out = []; const L = P.log || {}; const bm = blocksById(P);
   Object.keys(L).sort().reverse().forEach(ds => Object.keys(L[ds]).forEach(bid => {
@@ -894,7 +1048,7 @@ function painFlags(P) {
       if (e.items[iid].pain) {
         const b = bm[bid]; let nm = 'a move';
         if (b) { const it = b.items.find(x => x.id === iid); if (it) nm = it.name; }
-        out.push({ ds: ds, at: e.at || 0, block: b ? b.name : 'A block', move: nm, reviewed: (e.at || 0) <= (P.painReviewedAt || 0) });
+        out.push({ ds: ds, at: e.at || 0, lvl: e.items[iid].lvl || 0, block: b ? b.name : 'A block', move: nm, reviewed: (e.at || 0) <= (P.painReviewedAt || 0) });
       }
     });
   }));
@@ -1140,7 +1294,7 @@ function renderOverlay(resetScroll) {
 /* ===== gate ===== */
 function gateView() {
   return '<div class="wrap gate">' +
-    '<div class="brand">NEXTREP<i class="sqd"></i></div>' +
+    '<div class="brand"><b class="bn">N</b><b class="bn">E</b><b class="bn">X</b><b class="bn">T</b>REP<i class="sqd"></i></div>' +
     '<h1>Your plan.<br><mark>Every day.</mark></h1>' +
     '<p class="muted" style="margin:0">Exercises from your physio, ready for each day until your next visit.</p>' +
     '<form id="codeForm" class="field" autocomplete="off"><label for="codeIn">Your code</label>' +
@@ -1155,14 +1309,14 @@ function gateView() {
 /* ===== patient app ===== */
 function patientView() {
   const P = PP();
-  if (!P || !S.logDoc) return '<div class="wrap"><div class="top"><div class="brand">NEXTREP<i class="sqd"></i></div></div><p class="muted">Loading your plan…</p></div>';
+  if (!P || !S.logDoc) return '<div class="wrap"><div class="top"><div class="brand"><b class="bn">N</b><b class="bn">E</b><b class="bn">X</b><b class="bn">T</b>REP<i class="sqd"></i></div></div><p class="muted">Loading your plan…</p></div>';
   const t = todayStr(), st = streakStats(P, t);
   let body = '';
   if (S.tab === 'today') body = todayView(P);
   else if (S.tab === 'week') body = weekView(P);
   else body = statsView(P);
   const nm = String(P.name || '').trim();
-  return '<div class="wrap"><div class="top"><div class="who"><div class="brand">NEXTREP<i class="sqd"></i></div></div>' +
+  return '<div class="wrap"><div class="top"><div class="who"><div class="brand"><b class="bn">N</b><b class="bn">E</b><b class="bn">X</b><b class="bn">T</b>REP<i class="sqd"></i></div></div>' +
     '<div style="display:flex;gap:10px;align-items:flex-start;flex:0 0 auto"><div class="streak" style="margin-top:4px">' + ic('flame', 16) + st.cur + '<span class="srt"> DAY STREAK</span></div>' +
     '<div class="acct"><button class="icon-btn sm" data-act="menu" aria-label="Account menu" aria-haspopup="dialog">' + avatar(P.photo, 36) + '</button>' + (nm ? '<span class="acname">' + esc(nm) + '</span>' : '') + '</div></div></div>' + practiceLine() +
     body + '</div>' +
@@ -1327,7 +1481,7 @@ function menuView() {
     '<div style="margin-top:12px;font-size:13.5px"><b>Your physio:</b> ' + esc(P.physio) + '</div>' +
     (P.physioEmail ? '<div style="margin-top:4px;font-size:13.5px;overflow-wrap:anywhere"><b>Email:</b> <a href="mailto:' + esc(P.physioEmail) + '" style="color:inherit">' + esc(P.physioEmail) + '</a></div>' : '') +
     (ap ? '<div style="margin-top:4px;font-size:13.5px"><b>Next visit:</b> ' + esc(ap.text) + '</div>' : '') +
-    '<div class="actions"><button class="btn sm" data-act="menuclose">Close</button><button class="btn sm danger" data-act="signout">Sign out</button></div><div class="muted" style="font-size:11px;margin-top:14px">Build 10 Nov, scroll fix</div></div></div>';
+    '<div class="actions"><button class="btn sm" data-act="menuclose">Close</button><button class="btn sm danger" data-act="signout">Sign out</button></div><div class="muted" style="font-size:11px;margin-top:14px">Build 30 Nov, pain scale</div></div></div>';
 }
 
 /* ===== appointment reminders (48 h and 24 h, shown once at login) ===== */
@@ -1395,7 +1549,7 @@ function reviewView() {
     if (it.unit === 'check') res = x || e.done ? 'Ticked off' : 'Not logged';
     else if (x && x.sets && x.sets.length) res = x.sets.map(s => it.unit === 'sec' ? s.r + 's' : (it.weighted && s.kg ? s.r + ' × ' + s.kg + 'kg' : String(s.r))).join(', ');
     else res = 'Not logged';
-    const fl = x && x.feel && (it.unit !== 'check' || x.pain) ? '<span class="tag' + (x.pain ? ' boss' : '') + '">' + feelL[x.feel] + '</span>' : '';
+    const fl = x && x.pain ? painChip(x.lvl) : (x && x.feel && it.unit !== 'check' ? '<span class="tag">' + feelL[x.feel] + '</span>' : '');
     const v = it.video ? '<a class="rvlink" href="' + esc(it.video) + '" target="_blank" rel="noopener noreferrer">' + ic('play', 14) + 'Watch demo on YouTube</a>' : '<div class="rvno">No video for this move</div>';
     return '<div class="rv"><div class="rvt"><b>' + esc(it.name) + '</b>' + fl + '</div><div class="muted" style="font-size:13.5px">' + esc(targetLabel(it)) + ' · <span style="color:var(--ink)">' + esc(res) + '</span></div>' + v + '</div>';
   }).join('');
@@ -1420,13 +1574,13 @@ function startSession(ds, bid) {
 }
 function stashMove() {
   const s = S.session; const it = curMove().it;
-  s.prog[it.id] = { sets: s.sets, reps: s.reps, kg: s.kg, stage: s.stage, feel: s.feel };
+  s.prog[it.id] = { sets: s.sets, reps: s.reps, kg: s.kg, stage: s.stage, feel: s.feel, pain: s.pain };
 }
 function initMove() {
   const c = curMove(); const s = S.session;
   const pr = s.prog && s.prog[c.it.id];
-  if (pr) { s.sets = pr.sets; s.reps = pr.reps; s.kg = pr.kg; s.stage = pr.stage; s.feel = pr.feel; return; }
-  s.sets = []; s.feel = 'ok';
+  if (pr) { s.sets = pr.sets; s.reps = pr.reps; s.kg = pr.kg; s.stage = pr.stage; s.feel = pr.feel; s.pain = pr.pain || 5; return; }
+  s.sets = []; s.feel = 'ok'; s.pain = 5;
   s.reps = c.it.unit === 'fatigue' ? 10 : (c.it.reps || 10);
   s.kg = c.it.weighted ? lastKg(c.P, c.it.id) : 0;
   s.stage = c.it.unit === 'check' ? 'check' : 'sets';
@@ -1448,11 +1602,11 @@ function sessionView() {
   let facts = '<span>' + esc(targetLabel(it)) + '</span><span>' + esc(c.b.place) + '</span>' + (it.weighted ? '<span>Weighted</span>' : '');
   let ctl = '';
   const loggedX = s.data[it.id];
-  const painRow = '<div class="painrow"><span>Any pain on this move?</span><button class="pbtn' + (s.feel === 'pain' ? ' on' : '') + '" data-act="painflag" aria-pressed="' + (s.feel === 'pain') + '">' + (s.feel === 'pain' ? 'Pain flagged · tap to undo' : 'Flag pain') + '</button></div>';
+  const painRow = '<div class="painrow"><span>Any pain on this move?</span><button class="pbtn' + (s.feel === 'pain' ? ' on' : '') + '" data-act="painflag" aria-pressed="' + (s.feel === 'pain') + '">' + (s.feel === 'pain' ? 'Pain flagged · tap to undo' : 'Flag pain') + '</button></div>' + (s.feel === 'pain' ? painSlider(s.pain) : '');
   if (loggedX) {
     const feelL = { easy: 'Easy', ok: 'Just right', tough: 'Tough', pain: 'Pain' };
     const res = it.unit === 'check' ? 'Ticked off' : (loggedX.sets || []).map(x => it.unit === 'sec' ? x.r + 's' : (it.weighted && x.kg ? x.r + ' × ' + x.kg + 'kg' : String(x.r))).join(', ');
-    ctl = '<div class="cue" style="margin-top:16px"><b>Done.</b> ' + esc(res) + (loggedX.pain ? ' · <b style="color:var(--alert)">Pain flagged</b>' : (it.unit !== 'check' && loggedX.feel ? ' · ' + feelL[loggedX.feel] : '')) + '</div>' +
+    ctl = '<div class="cue" style="margin-top:16px"><b>Done.</b> ' + esc(res) + (loggedX.pain ? ' · <b style="color:' + painCol(loggedX.lvl) + '">Pain flagged' + (loggedX.lvl ? ' ' + loggedX.lvl + '/10' : '') + '</b>' : (it.unit !== 'check' && loggedX.feel ? ' · ' + feelL[loggedX.feel] : '')) + '</div>' +
       '<div class="actions"><button class="btn big block" data-act="undomove">Mark as not done</button></div>';
   } else if (s.stage === 'sets') {
     let sc = '';
@@ -1469,7 +1623,7 @@ function sessionView() {
     const opts = [['easy', 'Easy'], ['ok', 'Just right'], ['tough', 'Tough'], ['pain', 'Pain']];
     ctl = '<div class="h2" style="margin-top:20px">How did that feel?</div><div class="feel" role="group" aria-label="How did that feel">' +
       opts.map(o => '<button class="' + (o[0] === 'pain' ? 'pain' : '') + '" data-act="feel" data-v="' + o[0] + '" aria-pressed="' + (s.feel === o[0]) + '">' + o[1] + '</button>').join('') + '</div>' +
-      (s.feel === 'pain' ? '<p class="hint bad" style="margin-top:10px">Your physio will see this. Stop if it is sharp or getting worse.</p>' : '') +
+      (s.feel === 'pain' ? painSlider(s.pain) + '<p class="hint bad" style="margin-top:10px">Your physio will see this. Stop if it is sharp or getting worse.</p>' : '') +
       '<div class="actions"><button class="btn accent big block" data-act="nextmove">' + (lastLeft ? 'Finish block' : 'Next move') + ' ' + ic('arrow', 18) + '</button></div>';
   } else {
     ctl = painRow + '<div class="actions"><button class="btn accent big block" data-act="nextmove">' + (lastLeft ? 'Done. Finish block' : 'Done') + ' ' + ic('check', 18) + '</button></div>';
@@ -1535,11 +1689,114 @@ function patientCards(ids) {
       (P.sample ? '<div><span class="tag">SAMPLE</span></div>' : '') + '</button>';
   }).join('');
 }
+/* Dashboard chart: all patients at once, or one patient */
+/* Dashboard: date range, bar chart per day / week / month, and the day-by-day grid */
+const DASH_PRESETS = [['2w', '2 weeks', 14], ['4w', '4 weeks', 28], ['3m', '3 months', 91], ['6m', '6 months', 182], ['1y', '1 year', 364], ['custom', 'Custom', 0]];
+function dashWindow() {
+  const R = S.dashRange || { key: '2w' };
+  const off = Math.min(0, S.dashOff || 0);
+  let len, end;
+  if (R.key === 'custom' && R.from && R.to) {
+    const a = parseD(R.from), b = parseD(R.to);
+    len = Math.max(1, Math.min(731, Math.round((b - a) / 86400000) + 1)); end = addDays(b, off * len);
+  } else {
+    const p = DASH_PRESETS.filter(x => x[0] === R.key)[0]; len = (p && p[2]) || 14; end = addDays(new Date(), off * len);
+  }
+  const days = []; for (let i = len - 1; i >= 0; i--) days.push(addDays(end, -i));
+  return { days: days, len: len, off: off };
+}
+function dashFmt(d, yr) { return d.getDate() + ' ' + MONTHS[d.getMonth()] + (yr ? ' ' + d.getFullYear() : ''); }
+function dashChart(ids, days, t) {
+  if (!ids.length) return '';
+  const sel = (S.dashSel && ids.indexOf(S.dashSel) >= 0) ? S.dashSel : 'all';
+  const use = sel === 'all' ? ids : [sel];
+  const n = days.length, mode = n <= 31 ? 'day' : (n <= 200 ? 'week' : 'month');
+  const flags = {}; use.forEach(id => { flags[id] = painFlags(PP(id)); });
+  const buckets = [];
+  days.forEach(d => {
+    const s = dstr(d);
+    const key = mode === 'day' ? s : mode === 'week' ? dstr(mondayOf(d)) : d.getFullYear() + '-' + d.getMonth();
+    let b = buckets[buckets.length - 1];
+    if (!b || b.key !== key) { b = { key: key, d: d, first: s, last: s, done: 0, miss: 0, todo: 0, pain: 0, pk: 0, hasT: false }; buckets.push(b); }
+    b.last = s; if (s === t) b.hasT = true;
+    use.forEach(id => {
+      const inf = dayInfo(PP(id), s);
+      if (inf.planned && inf.req.length) { b.done += inf.done; const left = inf.req.length - inf.done; if (s < t) b.miss += left; else b.todo += left; }
+      flags[id].filter(x => x.ds === s).forEach(x => { b.pain++; b.pk = Math.max(b.pk, x.lvl || 0); });
+    });
+  });
+  const sumDone = buckets.reduce((a, x) => a + x.done, 0), sumMiss = buckets.reduce((a, x) => a + x.miss, 0);
+  const adh = (sumDone + sumMiss) ? Math.round(sumDone / (sumDone + sumMiss) * 100) : null;
+  const mx = Math.max.apply(null, buckets.map(x => x.done + x.miss + x.todo).concat([1]));
+  const top = Math.max(4, Math.ceil(mx / 4) * 4);
+  const nar = (window.innerWidth || 1000) < 560;
+  const W = nar ? 380 : 640, H = nar ? 200 : 214, pl = 30, pr = 8, pt = 20, pb = 36, pw = W - pl - pr, ph = H - pt - pb;
+  const step = pw / buckets.length, bw = Math.max(3, Math.round(step * 0.62));
+  const lblStep = Math.ceil(buckets.length / (nar ? 14 : 30));
+  const yv = v => pt + ph * (1 - v / top);
+  let g = '';
+  for (let i = 0; i <= 4; i++) { const v = top / 4 * i, y = yv(v); g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y + '" y2="' + y + '" style="stroke:var(--line)" stroke-width="1"' + (i ? ' stroke-dasharray="3 5"' : '') + '/><text x="' + (pl - 6) + '" y="' + (y + 4) + '" text-anchor="end" style="fill:var(--muted)" font-size="10">' + v + '</text>'; }
+  let bars = '';
+  buckets.forEach((x, i) => {
+    const cx = pl + step * i + step / 2, bx = Math.round(cx - bw / 2), d = x.d;
+    const L1 = mode === 'day' ? ['M', 'T', 'W', 'T', 'F', 'S', 'S'][(d.getDay() + 6) % 7] : mode === 'week' ? String(d.getDate()) : MONTHS[d.getMonth()];
+    const L2 = mode === 'day' ? String(d.getDate()) : mode === 'week' ? MONTHS[d.getMonth()] : String(d.getFullYear());
+    const name = mode === 'day' ? DAYS[(d.getDay() + 6) % 7] + ' ' + dashFmt(d) : mode === 'week' ? 'Week of ' + dashFmt(d) : MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+    let cum = 0, seg = '';
+    const add = (v, st) => { if (v > 0) { const y = yv(cum + v), h = ph * v / top; seg += '<rect x="' + bx + '" y="' + y.toFixed(1) + '" width="' + bw + '" height="' + h.toFixed(1) + '" rx="' + Math.min(3, bw / 2) + '" ' + st + '/>'; cum += v; } };
+    add(x.done, 'fill="url(#dcg)"'); add(x.miss, 'style="fill:var(--alert)"'); add(x.todo, 'style="fill:none;stroke:var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"');
+    const tot = x.done + x.miss + x.todo;
+    const tip = name + ': ' + (tot ? x.done + ' done' + (x.miss ? ', ' + x.miss + ' missed' : '') + (x.todo ? ', ' + x.todo + ' still to do' : '') : 'nothing planned') + (x.pain ? (x.pain === 1 ? ', 1 pain flag' : ', ' + x.pain + ' pain flags') + (x.pk ? ', highest rating ' + x.pk + ' out of 10' : '') : '');
+    const show = i % lblStep === 0 || x.hasT;
+    const fc = x.hasT ? 'var(--ink)' : 'var(--muted)', fw = x.hasT ? ' font-weight="800"' : '';
+    bars += '<g><title>' + esc(tip) + '</title><rect x="' + (cx - step / 2) + '" y="' + pt + '" width="' + step + '" height="' + ph + '" fill="transparent"/>' + seg +
+      (x.pain ? '<circle cx="' + cx + '" cy="9" r="' + (x.pk > 9 ? 8 : 7) + '" fill="' + painCol(x.pk) + '"/><text x="' + cx + '" y="12.5" text-anchor="middle" font-size="9" font-weight="800" fill="' + painInk(x.pk) + '">' + x.pain + '</text>' : '') +
+      (show ? '<text x="' + cx + '" y="' + (H - 19) + '" text-anchor="middle" font-size="10" style="fill:' + fc + '"' + fw + '>' + L1 + '</text><text x="' + cx + '" y="' + (H - 6) + '" text-anchor="middle" font-size="10" style="fill:' + fc + '"' + fw + '>' + L2 + '</text>' : '') +
+      (x.hasT ? '<rect x="' + (cx - Math.max(8, bw / 2)) + '" y="' + (H - 3) + '" width="' + Math.max(16, bw) + '" height="2" rx="1" fill="url(#dcg)"/>' : '') + '</g>';
+  });
+  const empty = !buckets.some(x => x.done + x.miss + x.todo);
+  const svg = '<svg class="dsvg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Blocks done and missed per ' + mode + '"><defs><linearGradient id="dcg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#9A7CFF"/><stop offset="1" stop-color="#38E8DC"/></linearGradient></defs>' + g + bars + '</svg>';
+  const P1 = sel === 'all' ? null : PP(sel);
+  const who = sel === 'all' ? 'All patients' : esc(P1.name);
+  const nMiss = sel === 'all' ? ids.filter(id => { const P = PP(id); return days.some(d => { const s = dstr(d); if (s >= t) return false; const inf = dayInfo(P, s); return inf.req.length && inf.done < inf.req.length; }); }).length : 0;
+  const tiles = [
+    [adh === null ? '—' : adh + '%', 'Adherence'],
+    [String(sumDone), 'Blocks done'],
+    [String(sumMiss), 'Blocks missed'],
+    sel === 'all' ? [nMiss + ' of ' + ids.length, 'Patients missing blocks'] : [progressInfo(P1).pct + '%', 'Whole program']
+  ].map(x => '<div class="dt"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join('');
+  const chips = '<div class="dchips" role="group" aria-label="Show chart for">' + [['all', 'All patients']].concat(ids.map(id => [id, PP(id).name])).map(x => '<button data-act="dashsel" data-id="' + esc(x[0]) + '" aria-pressed="' + (x[0] === sel) + '">' + esc(x[1]) + '</button>').join('') + '</div>';
+  let cmp = '';
+  if (sel === 'all' && ids.length > 1) {
+    const rows = ids.map(id => {
+      const P = PP(id); let dn = 0, ms = 0;
+      days.forEach(d => { const s = dstr(d); const inf = dayInfo(P, s); if (!inf.req.length) return; dn += inf.done; if (s < t) ms += inf.req.length - inf.done; });
+      return { id: id, name: P.name, dn: dn, ms: ms, pct: (dn + ms) ? Math.round(dn / (dn + ms) * 100) : null };
+    }).sort((a, b) => (a.pct === null) - (b.pct === null) || (a.pct || 0) - (b.pct || 0) || a.name.localeCompare(b.name));
+    cmp = '<div class="dcmp"><div class="dsub">Patients compared <small>tap a name to see just them</small></div>' + rows.map(r =>
+      '<button class="cmp" data-act="dashsel" data-id="' + esc(r.id) + '"><span class="cn">' + esc(r.name) + '</span><span class="ct"><i class="' + (r.pct !== null && r.pct < 50 ? 'low' : '') + '" style="width:' + (r.pct || 0) + '%"></i></span><span class="cv">' + (r.pct === null ? '—' : r.pct + '%') + '<small>' + (r.pct === null ? 'nothing planned' : r.dn + ' of ' + (r.dn + r.ms)) + '</small></span></button>').join('') + '</div>';
+  } else if (sel !== 'all') {
+    cmp = '<div class="actions" style="margin-top:12px"><button class="btn sm" data-act="openpatient" data-id="' + esc(sel) + '" data-t="activity">Open ' + esc(P1.name) + '</button></div>';
+  }
+  return '<div class="dcard"><div class="dsub" style="margin-top:0">Done vs missed per ' + mode + ' <small>' + who + '</small></div>' + chips +
+    '<div class="dtiles">' + tiles + '</div>' + (empty ? '<div class="empty" style="margin-top:12px">Nothing planned in this range.</div>' : svg) +
+    '<div class="legend"><span><i class="sw full"></i>Done</span><span><i class="sw msf"></i>Missed</span><span><i class="sw todo"></i>Still to do</span><span><i class="sw pain"></i>Pain flagged (number is how many flags that day, colour is the highest rating)</span></div>' + cmp + '</div>';
+}
+function dashRangeBar(w) {
+  const R = S.dashRange || { key: '2w' };
+  const chips = '<div class="dchips" role="group" aria-label="Date range">' + DASH_PRESETS.map(p => '<button data-act="dashrange" data-k="' + p[0] + '" aria-pressed="' + (R.key === p[0]) + '">' + p[1] + '</button>').join('') + '</div>';
+  let custom = '';
+  if (R.key === 'custom') {
+    const from = R.from || dstr(w.days[0]), to = R.to || dstr(w.days[w.days.length - 1]);
+    custom = '<div class="drange"><label>From<input type="date" id="dr_from" class="input" value="' + from + '"></label><label>To<input type="date" id="dr_to" class="input" value="' + to + '"></label><button class="btn sm accent" data-act="dashcustom">Show this range</button></div>' +
+      '<div class="muted" style="font-size:12px;margin-top:6px">Up to two years at a time. Longer ranges group the chart by week, then by month.</div>';
+  }
+  return '<div class="drbar">' + chips + custom + '</div>';
+}
 function dashView(ids) {
-  const t = todayStr(); const off = Math.min(0, S.dashOff || 0);
-  const end = addDays(new Date(), off * 14);
-  const days = []; for (let i = 13; i >= 0; i--) days.push(addDays(end, -i));
-  const rows = ids.map(id => {
+  const t = todayStr(); const w = dashWindow(); const days = w.days, off = w.off, N = days.length;
+  const grid = N <= 31;
+  const rows = grid ? ids.map(id => {
     const P = PP(id); let missed = 0, done = 0, planned = 0, moved = 0; const fl = painFlags(P);
     const cells = days.map(d => {
       const s = dstr(d), inf = dayInfo(P, s); const pain = fl.some(f => f.ds === s);
@@ -1555,24 +1812,30 @@ function dashView(ids) {
       }
       if (inf.planned && Object.keys(P.moves || {}).some(k => P.moves[k].to === s || P.moves[k].from === s)) moved++;
       const al = esc(P.name) + ', ' + DAYS[(d.getDay() + 6) % 7] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ': ' + lbl + (pain ? ', pain flagged' : '');
-      if (pain) return '<button class="dd ' + c + (s === t ? ' tdy' : '') + ' hasp" data-act="daydetail" data-id="' + id + '" data-ds="' + s + '" aria-label="' + al + '. Open details">' + g + '<i class="pn">!</i></button>';
+      const pk = pain ? Math.max.apply(null, fl.filter(f => f.ds === s).map(f => f.lvl || 0)) : 0, pc = fl.filter(f => f.ds === s).length;
+      if (pain) return '<button class="dd ' + c + (s === t ? ' tdy' : '') + ' hasp" data-act="daydetail" data-id="' + id + '" data-ds="' + s + '" aria-label="' + al + '. Open details">' + g + '<i class="pn" style="background:' + painCol(pk) + ';color:' + painInk(pk) + '">' + pc + '</i></button>';
       return '<div class="dd ' + c + (s === t ? ' tdy' : '') + '" role="img" aria-label="' + al + '">' + g + '</div>';
     }).join('');
     return { id: id, P: P, missed: missed, done: done, planned: planned, moved: moved, cells: cells };
-  }).sort((x, y) => y.missed - x.missed || x.P.name.localeCompare(y.P.name));
-  const totalMissed = rows.reduce((n, r) => n + r.missed, 0);
+  }).sort((x, y) => y.missed - x.missed || x.P.name.localeCompare(y.P.name)) : [];
+  let totalMissed = 0;
+  if (grid) totalMissed = rows.reduce((n, r) => n + r.missed, 0);
+  else ids.forEach(id => { const P = PP(id); days.forEach(d => { const s = dstr(d); if (s >= t) return; const inf = dayInfo(P, s); if (inf.req.length) totalMissed += inf.req.length - inf.done; }); });
   const head = '<div class="dh corner">Patient</div>' + days.map(d => '<div class="dh' + (dstr(d) === t ? ' tdy' : '') + '">' + ['M', 'T', 'W', 'T', 'F', 'S', 'S'][(d.getDay() + 6) % 7] + '<b>' + d.getDate() + '</b></div>').join('') + '<div class="dh">Total</div>';
   const body = rows.map(r => '<button class="dn" data-act="openpatient" data-id="' + r.id + '" data-t="activity">' + esc(r.P.name) + '</button>' + r.cells +
     '<div class="dtot' + (r.missed ? ' bad' : '') + '">' + (r.planned ? (r.missed ? r.missed + ' missed' : 'None missed') : 'No blocks') + '<small>' + (r.planned ? r.done + ' of ' + r.planned + ' done' : '') + (r.moved ? (r.planned ? ' · ' : '') + 'moved days' : '') + '</small></div>').join('');
-  const a = days[0], z = days[13];
-  const range = a.getDate() + ' ' + MONTHS[a.getMonth()] + ' to ' + z.getDate() + ' ' + MONTHS[z.getMonth()];
+  const a = days[0], z = days[N - 1], yr = N > 31 || a.getFullYear() !== z.getFullYear();
+  const range = dashFmt(a, yr) + ' to ' + dashFmt(z, yr);
+  const gridStyle = 'grid-template-columns:minmax(96px,130px) repeat(' + N + ',minmax(28px,1fr)) minmax(96px,120px);min-width:' + (230 + N * 32) + 'px';
   return '<div class="wknav"><div><div class="disp" style="font-size:26px">Missed vs done</div><div class="muted" style="font-size:13px">' + range + ' · ' + (totalMissed ? totalMissed + ' block' + (totalMissed === 1 ? '' : 's') + ' missed across all patients' : 'Nothing missed') + '</div></div>' +
     '<div style="display:flex;gap:8px"><button class="btn sm" data-act="dashmove" data-d="-1">' + ic('back', 16) + ' Earlier</button><button class="btn sm" data-act="dashmove" data-d="1"' + (off >= 0 ? ' disabled' : '') + '>Later</button></div></div>' +
-    '<div class="legend dlegend"><span><i class="sw full"></i>All done</span><span><i class="sw part"></i>Some done</span><span><i class="sw miss"></i>Missed</span><span><i class="sw none"></i>Rest day</span><span><i class="sw pain"></i>Pain flagged</span><span><i class="sw today"></i>Today</span></div>' +
-    (rows.length ? '<div class="dashwrap"><div class="dash">' + head + body + '</div></div>' : '<div class="empty">No active patients yet.</div>');
+    dashRangeBar(w) + dashChart(ids, days, t) + dashPain(ids, days) +
+    (grid ? '<div class="legend dlegend"><span><i class="sw full"></i>All done</span><span><i class="sw part"></i>Some done</span><span><i class="sw miss"></i>Missed</span><span><i class="sw none"></i>Rest day</span><span><i class="sw pain"></i>Pain flagged (number is how many flags that day, colour is the highest rating)</span><span><i class="sw today"></i>Today</span></div>' +
+      (rows.length ? '<div class="dashwrap"><div class="dash" style="' + gridStyle + '">' + head + body + '</div></div>' : '<div class="empty">No active patients yet.</div>')
+      : '<div class="dnote">The day-by-day grid shows for ranges up to 31 days. Pick a shorter range to see each day for each patient.</div>');
 }
 function physioView() {
-  const top = '<div class="top"><div class="who"><div class="brand">NEXTREP<i class="sqd"></i></div></div><div style="display:flex;gap:8px"><button class="btn sm" data-act="practice">Practice</button><button class="btn sm" data-act="signout">Sign out</button></div></div>' + practiceLine();
+  const top = '<div class="top"><div class="who"><div class="brand"><b class="bn">N</b><b class="bn">E</b><b class="bn">X</b><b class="bn">T</b>REP<i class="sqd"></i></div></div><div style="display:flex;gap:8px"><button class="btn sm" data-act="practice">Practice</button><button class="btn sm" data-act="signout">Sign out</button></div></div>' + practiceLine();
   if (S.sel && S.plans[S.sel]) return '<div class="wrap wide">' + top + physioDetail() + '</div>';
   const all = Object.keys(S.plans).sort((a, b) => S.plans[a].name.localeCompare(S.plans[b].name));
   const ids = all.filter(id => !S.plans[id].archived), arch = all.filter(id => S.plans[id].archived);
@@ -1629,12 +1892,12 @@ function activityTab(P) {
     const done = inf.blocks.filter(b => L[b.id] && L[b.id].done).map(b => esc(b.name));
     let status = 'Not set';
     if (inf.planned) status = inf.req.length ? inf.done + ' of ' + inf.req.length + ' blocks' : 'Rest day';
-    const fl = flags.filter(f => f.ds === ds).map(f => '<div class="flag" style="display:inline-block;margin:4px 6px 0 0">Pain: ' + esc(f.move) + '</div>').join('');
+    const fl = flags.filter(f => f.ds === ds).map(f => '<span class="pchip" style="margin:4px 6px 0 0;background:' + painCol(f.lvl) + ';color:' + painInk(f.lvl) + '">Pain: ' + esc(f.move) + (f.lvl ? ' · ' + f.lvl + '/10' : '') + '</span>').join('');
     list += '<div class="rowx"><div class="l"><b>' + DAYS[(d.getDay() + 6) % 7] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + (i === 0 ? ' (today)' : '') + '</b><div class="muted" style="font-size:13px">' + (done.length ? done.join(', ') : 'Nothing logged') + '</div>' + fl + '</div><span class="tag">' + status + '</span></div>';
   }
   const st = streakStats(P, t), pg = progressInfo(P);
   return '<div class="stats"><div class="stat"><b>' + st.cur + '</b><span>day streak</span></div><div class="stat"><b>' + pg.pct + '%</b><span>complete</span></div><div class="stat"><b>' + repsLogged(P).toLocaleString() + '</b><span>reps logged</span></div></div>' +
-    (unrev.length ? '<div class="card" style="margin-top:16px;border-color:var(--alert)"><b style="color:var(--alert)">' + unrev.length + ' pain flag' + (unrev.length > 1 ? 's' : '') + ' to review</b><div class="muted" style="font-size:13px;margin:4px 0 10px">' + unrev.slice(0, 4).map(f => esc(f.move) + ' (' + esc(f.block) + ', ' + f.ds + ')').join('; ') + '</div><button class="btn sm" data-act="reviewed">Mark as reviewed</button></div>' : '') +
+    (unrev.length ? '<div class="card" style="margin-top:16px;border-color:var(--alert)"><b style="color:var(--alert)">' + unrev.length + ' pain flag' + (unrev.length > 1 ? 's' : '') + ' to review</b><div class="muted" style="font-size:13px;margin:4px 0 10px">' + unrev.slice(0, 4).map(f => esc(f.move) + (f.lvl ? ' ' + f.lvl + '/10' : '') + ' (' + esc(f.block) + ', ' + f.ds + ')').join('; ') + '</div><button class="btn sm" data-act="reviewed">Mark as reviewed</button></div>' : '') +
     '<div class="h2">Last 14 days</div>' + list;
 }
 function blocksTab(P) {
@@ -1679,15 +1942,15 @@ function dayModal() {
       const x = its[it.id]; let res = 'Not logged';
       if (it.unit === 'check') res = x || e.done ? 'Ticked off' : 'Not logged';
       else if (x && x.sets && x.sets.length) res = x.sets.map(s => it.unit === 'sec' ? s.r + 's' : (it.weighted && s.kg ? s.r + ' × ' + s.kg + 'kg' : String(s.r))).join(', ');
-      const fl = x && x.feel && (it.unit !== 'check' || x.pain) ? ' <span class="tag' + (x.pain ? ' boss' : '') + '">' + feelL[x.feel] + '</span>' : '';
+      const fl = x && x.pain ? ' ' + painChip(x.lvl) : (x && x.feel && it.unit !== 'check' ? ' <span class="tag">' + feelL[x.feel] + '</span>' : '');
       return '<div class="rowx" style="padding:8px 0"><div class="l"><b style="font-size:14px">' + esc(it.name) + '</b>' + fl + '<div class="muted" style="font-size:13px">' + esc(targetLabel(it)) + ' · <span style="color:var(--ink)">' + esc(res) + '</span></div></div></div>';
     }).join('');
-    return '<div style="margin-top:14px"><div class="rowx" style="border:0;padding:0"><b>' + esc(b.name) + '</b><span class="tag">' + (e.done ? 'Done' : 'Not done') + '</span></div>' + (e.done ? '<div class="muted" style="font-size:12.5px">Completed ' + esc(fmtDone(e.at, M.ds)) + '</div>' : '') + rows + '</div>';
+    return '<div class="blk' + (e.done ? ' done' : '') + '"><div class="bh"><div><div class="bk">Block · ' + esc(BLOCK_TYPES[b.type] || 'Exercise') + ' · ' + esc(b.place) + ' · ' + b.items.length + ' move' + (b.items.length === 1 ? '' : 's') + '</div><div class="bt">' + esc(b.name) + '</div></div><span class="tag">' + (e.done ? 'Done' : 'Not done') + '</span></div>' + (e.done ? '<div class="bdone">Completed ' + esc(fmtDone(e.at, M.ds)) + '</div>' : '') + '<div class="bmv">' + rows + '</div></div>';
   }).join('');
-  return '<h2>' + esc(P.name) + ' · ' + DAYS_LONG[(d.getDay() + 6) % 7] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + '</h2>' +
-    (flags.length ? '<div class="flag" style="display:block">Pain flagged: ' + flags.map(f => esc(f.move) + ' (' + esc(f.block) + ')').join('; ') + (flags.every(f => f.reviewed) ? ' · reviewed' : '') + '</div>' : '') +
-    (blocks || '<p class="muted">Nothing planned for this day.</p>') +
-    '<div class="actions"><button class="btn" data-act="mclose">Close</button>' + (flags.some(f => !f.reviewed) ? '<button class="btn" data-act="dayreviewed" data-id="' + M.id + '">Mark as reviewed</button>' : '') + '<button class="btn accent" data-act="openpatient" data-id="' + M.id + '" data-t="activity">Open activity</button></div>';
+  const bar = '<div class="mbar"><button class="btn" data-act="mclose">Close</button>' + (flags.some(f => !f.reviewed) ? '<button class="btn" data-act="dayreviewed" data-id="' + M.id + '">Mark reviewed</button>' : '') + '<button class="btn accent" data-act="openpatient" data-id="' + M.id + '" data-t="activity">Open activity</button></div>';
+  return bar + '<h2>' + esc(P.name) + ' · ' + DAYS_LONG[(d.getDay() + 6) % 7] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + '</h2>' +
+    (flags.length ? '<div class="flag wrapf">Pain flagged: ' + flags.map(f => esc(f.move) + ' (' + esc(f.block) + ')' + (f.lvl ? ' ' + f.lvl + '/10' : '')).join('; ') + (flags.every(f => f.reviewed) ? ' · reviewed' : '') + '</div>' : '') +
+    (blocks || '<p class="muted">Nothing planned for this day.</p>');
 }
 function practiceModal() {
   const D = S.draft;
@@ -1729,11 +1992,13 @@ function blockModal() {
         '<div class="field"><label for="mv' + i + 's">Sets</label><input id="mv' + i + 's" class="input" type="number" min="1" data-f="items.' + i + '.sets" value="' + esc(it.sets) + '"></div>' +
         (it.unit === 'fatigue' ? '' : '<div class="field"><label for="mv' + i + 'r">' + (it.unit === 'sec' ? 'Seconds' : 'Reps') + '</label><input id="mv' + i + 'r" class="input" type="number" min="1" data-f="items.' + i + '.reps" value="' + esc(it.reps) + '"></div>')) + '</div>' +
       (it.unit === 'check' ? '' : '<label style="display:flex;gap:8px;align-items:center;font-size:13.5px"><input type="checkbox" data-f="items.' + i + '.weighted"' + (it.weighted ? ' checked' : '') + '> Patient logs weight (kg)</label>') +
-      '<div class="field"><label for="mv' + i + 'v">YouTube link (optional)</label><input id="mv' + i + 'v" class="input" data-f="items.' + i + '.video" value="' + esc(it.video) + '" placeholder="Paste a YouTube or Shorts link">' + bad + '</div>' +
+      '<div class="field"><label for="mv' + i + 'v">YouTube demo link (required)</label><input id="mv' + i + 'v" class="input' + (String(it.video || '').trim() ? '' : ' needv') + '" data-f="items.' + i + '.video" value="' + esc(it.video) + '" placeholder="Paste a YouTube or Shorts link">' + bad + '<div class="hint need"' + (String(it.video || '').trim() ? ' hidden' : '') + '>Add a YouTube video so patients can see how to do this move.</div></div>' +
       '<div class="field"><label for="mv' + i + 'c">Coaching cue (optional)</label><input id="mv' + i + 'c" class="input" data-f="items.' + i + '.note" value="' + esc(it.note) + '" placeholder="Slow and controlled"></div>' +
       '<div class="tools"><button class="btn sm" data-act="mvup" data-i="' + i + '"' + (i === 0 ? ' disabled' : '') + '>Up</button><button class="btn sm" data-act="mvdown" data-i="' + i + '"' + (i === D.items.length - 1 ? ' disabled' : '') + '>Down</button><button class="btn sm danger" data-act="mvrm" data-i="' + i + '">Remove</button></div></div>';
   }).join('');
-  return '<h2>' + (S.modal.isNew ? 'New block' : 'Edit block') + '</h2><div class="fgrid">' +
+  const miss = S.vidAsk ? D.items.map((x, k) => String(x.video || '').trim() ? null : (String(x.name).trim() || 'Move ' + (k + 1))).filter(Boolean) : [];
+  const ask = S.vidAsk && miss.length ? '<div class="vidask" role="alert"><b>Add a video before saving?</b><div class="vm">No video yet for: ' + miss.map(esc).join(', ') + '. Every move should have a YouTube demo.</div><div class="actions" style="margin-top:10px"><button class="btn accent" data-act="vidadd">Add videos</button><button class="btn" data-act="vidskip">Save without videos</button></div></div>' : '';
+  return '<h2>' + (S.modal.isNew ? 'New block' : 'Edit block') + '</h2>' + ask + '<div class="fgrid">' +
     '<div class="field"><label for="bl_name">Block name</label><input id="bl_name" class="input" data-f="name" value="' + esc(D.name) + '" placeholder="Gym Rehab 3"></div>' +
     '<div class="field"><label for="bl_type">Kind</label><select id="bl_type" class="input" data-f="type">' + opt(BLOCK_TYPES, D.type) + '</select></div>' +
     '<div class="field"><label for="bl_place">Where</label><select id="bl_place" class="input" data-f="place">' + places + '</select></div></div>' +
@@ -1754,7 +2019,7 @@ function openBlockModal(bid, addDay) {
   const P = PP(); let b;
   if (bid) b = clone(blocksById(P)[bid]);
   else b = { id: uid('b'), name: '', type: 'strength', place: 'Gym', boss: false, items: [mv('', 3, 10, 'reps')] };
-  S.draft = b; S.err = ''; S.modal = { type: 'block', isNew: !bid, addDay: addDay == null ? null : addDay };
+  S.draft = b; S.err = ''; S.vidAsk = null; S.modal = { type: 'block', isNew: !bid, addDay: addDay == null ? null : addDay };
   renderModal();
 }
 function setPath(o, path, v) { const k = path.split('.'); let c = o; for (let i = 0; i < k.length - 1; i++) c = c[k[i]]; c[k[k.length - 1]] = v; }
@@ -1767,7 +2032,9 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.id === 'codeIn') { e.preventDefault(); joinWithCode(e.target.value); }
 });
 document.addEventListener('input', e => {
-  const t = e.target; if (!t.dataset || !t.dataset.f) return;
+  const t = e.target;
+  if (t && t.dataset && t.dataset.f && /\.video$/.test(t.dataset.f)) { const hv = String(t.value).trim(); t.classList.toggle('needv', !hv); const hn = t.parentElement && t.parentElement.querySelector('.need'); if (hn) hn.hidden = !!hv; }
+  if (t && t.dataset && t.dataset.pain) { if (S.session) { const v = Number(t.value); S.session.pain = v; const bx = t.closest('.pslide'); if (bx) { bx.style.setProperty('--pc', painCol(v)); bx.querySelector('.pv').textContent = v; bx.querySelector('.pw').textContent = '/10 · ' + painWord(v); } } return; } if (!t.dataset || !t.dataset.f) return;
   const v = t.type === 'checkbox' ? t.checked : t.value;
   if (!S.draft) return;
   setPath(S.draft, t.dataset.f, v);
@@ -1869,7 +2136,7 @@ document.addEventListener('click', async e => {
     case 'feel': S.session.feel = d.v; renderOverlay(); break;
     case 'nextmove': {
       const s = S.session; const c = curMove();
-      s.data[c.it.id] = c.it.unit === 'check' ? { sets: [], feel: s.feel === 'pain' ? 'pain' : 'ok', pain: s.feel === 'pain' } : { sets: s.sets, feel: s.feel, pain: s.feel === 'pain' };
+      s.data[c.it.id] = c.it.unit === 'check' ? { sets: [], feel: s.feel === 'pain' ? 'pain' : 'ok', pain: s.feel === 'pain', lvl: s.feel === 'pain' ? (s.pain || 5) : 0 } : { sets: s.sets, feel: s.feel, pain: s.feel === 'pain', lvl: s.feel === 'pain' ? (s.pain || 5) : 0 };
       const items = c.b.items;
       if (Object.keys(s.data).length >= items.length) { finishBlock(); break; }
       let nx = -1;
@@ -1880,7 +2147,7 @@ document.addEventListener('click', async e => {
     case 'undomove': {
       const s = S.session; const c = curMove(); delete s.data[c.it.id]; delete s.prog[c.it.id]; initMove(); renderOverlay(); savePartial(); showToast('Marked as not done'); break;
     }
-    case 'painflag': { const s = S.session; s.feel = s.feel === 'pain' ? 'ok' : 'pain'; renderOverlay(); break; }
+    case 'painflag': { const s = S.session; s.feel = s.feel === 'pain' ? 'ok' : 'pain'; if (!s.pain) s.pain = 5; renderOverlay(); break; }
     case 'gomove': {
       const s = S.session; stashMove(); s.idx = Number(d.i); initMove(); renderOverlay(true); window.scrollTo(0, 0); break;
     }
@@ -1889,6 +2156,15 @@ document.addEventListener('click', async e => {
     /* physio */
     case 'openpatient': S.modal = null; renderModal(); S.sel = d.id; S.ptab = d.t || 'plan'; S.pweek = ''; S.draft = null; render(); window.scrollTo(0, 0); break;
     case 'pview': S.pview = d.v; render(); break;
+    case 'dashsel': S.dashSel = d.id; render(); break;
+    case 'dashrange': S.dashRange = { key: d.k }; S.dashOff = 0; render(); break;
+    case 'dashcustom': {
+      const fa = (document.getElementById('dr_from') || {}).value, fb = (document.getElementById('dr_to') || {}).value;
+      if (!fa || !fb) { showToast('Pick both dates'); break; }
+      if (fa > fb) { showToast('The start date must be before the end date'); break; }
+      if (Math.round((parseD(fb) - parseD(fa)) / 86400000) + 1 > 731) { showToast('Pick two years or less'); break; }
+      S.dashRange = { key: 'custom', from: fa, to: fb }; S.dashOff = 0; render(); break;
+    }
     case 'dashmove': S.dashOff = Math.min(0, (S.dashOff || 0) + Number(d.d)); render(); break;
     case 'back': S.sel = null; S.draft = null; render(); break;
     case 'ptab': S.ptab = d.t; S.draft = null; render(); break;
@@ -1915,7 +2191,9 @@ document.addEventListener('click', async e => {
     case 'newblock': openBlockModal(null, null); break;
     case 'editblock': openBlockModal(d.bid, null); break;
     case 'dupblock': editPlan(p => { const b = clone(p.blocks.find(x => x.id === d.bid)); b.id = uid('b'); b.name += ' copy'; b.items.forEach(i => { i.id = uid('i'); }); p.blocks.push(b); }); showToast('Block duplicated'); break;
-    case 'addmv': S.draft.items.push(mv('', 3, 10, 'reps')); renderModal(); break;
+    case 'addmv': { S.draft.items.push(mv('', 3, 10, 'reps')); renderModal(); showToast('Add a YouTube video for this move'); const ve = document.getElementById('mv' + (S.draft.items.length - 1) + 'n'); if (ve) { try { ve.focus(); ve.scrollIntoView({ block: 'center' }); } catch (e) {} } break; }
+    case 'vidadd': { S.vidAsk = null; renderModal(); const k = S.draft.items.findIndex(x => !String(x.video || '').trim()); const ve = document.getElementById('mv' + Math.max(0, k) + 'v'); if (ve) { try { ve.focus(); ve.scrollIntoView({ block: 'center' }); } catch (e) {} } break; }
+    case 'vidskip': { S.draft.__skipVid = true; S.vidAsk = null; renderModal(); const sb = document.querySelector('[data-act="saveblock"]'); if (sb) sb.click(); break; }
     case 'mvrm': S.draft.items.splice(Number(d.i), 1); renderModal(); break;
     case 'mvup': { const i = Number(d.i), it = S.draft.items; [it[i - 1], it[i]] = [it[i], it[i - 1]]; renderModal(); break; }
     case 'mvdown': { const i = Number(d.i), it = S.draft.items; [it[i + 1], it[i]] = [it[i], it[i + 1]]; renderModal(); break; }
@@ -1928,6 +2206,8 @@ document.addEventListener('click', async e => {
       b.items.forEach(i => { const c = ytCanon(i.video); i.__bad = c === null; if (c === null) badVid = true; else i.video = c; });
       if (!S.err && badVid) { S.err = 'Fix the highlighted YouTube link, or clear it.'; S.draft.items.forEach((i, k) => { i.__bad = b.items[k].__bad; }); }
       if (S.err) { renderModal(); break; }
+      if (!S.draft.__skipVid && b.items.some(i => !String(i.video || '').trim())) { S.vidAsk = true; renderModal(); const pn = document.querySelector('.panel'); if (pn) pn.scrollTo(0, 0); break; }
+      delete b.__skipVid; S.vidAsk = null;
       b.name = String(b.name).trim();
       b.items.forEach(i => { delete i.__bad; i.sets = Math.max(1, Number(i.sets) || 1); i.reps = Math.max(1, Number(i.reps) || 1); i.weighted = i.unit === 'check' ? false : !!i.weighted; });
       const addDay = S.modal.addDay, ck = dstr(S.pweek ? parseD(S.pweek) : mondayOf(new Date()));
