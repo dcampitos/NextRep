@@ -682,6 +682,8 @@ select.input option{background:#151B38;color:var(--ink)}
 .setc .sdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:6px;vertical-align:middle;border:1.5px solid #fff}
 button.dd{border:0;padding:0;cursor:pointer;font-family:inherit;border-radius:inherit}
 button.dd:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.actions.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.actions.two .btn{min-width:0;white-space:normal;line-height:1.15}
 </style>
 </head><body><div id="app"></div>
 <div id="sp" role="status" aria-label="Loading NextRep"><div class="sp-aur"><i></i><i></i><i></i></div><div class="sp-stack"><div class="sp-rip"><s></s><s></s><s></s><b>NR</b></div><div class="sp-word"><span class="n" style="animation-delay:250ms">N</span><span class="n" style="animation-delay:320ms">E</span><span class="n" style="animation-delay:390ms">X</span><span class="n" style="animation-delay:460ms">T</span><span style="animation-delay:530ms">R</span><span style="animation-delay:600ms">E</span><span style="animation-delay:670ms">P</span><span class="d" style="animation-delay:740ms"></span></div><div class="sp-tag">Rehab, one rep at a time</div><div class="sp-slide"></div><div class="sp-msgs"><span>Warming up…</span><span>Loading your blocks…</span><span>Ready to move</span></div></div></div><script>(function(){var s=document.getElementById("sp");if(!s)return;s.addEventListener("click",function(){s.classList.add("sp-skip")});setTimeout(function(){if(s&&s.parentNode)s.parentNode.removeChild(s)},3800)})();</script>
@@ -1635,7 +1637,8 @@ function sessionView() {
     ctl = '<div class="h2" style="margin-top:20px">How did that feel?</div><div class="feel" role="group" aria-label="How did that feel">' +
       opts.map(o => '<button class="' + (o[0] === 'pain' ? 'pain' : '') + '" data-act="feel" data-v="' + o[0] + '" aria-pressed="' + (s.feel === o[0]) + '">' + o[1] + '</button>').join('') + '</div>' +
       (s.feel === 'pain' ? painSlider(s.pain) + '<p class="hint bad" style="margin-top:10px">Your physio will see this. Stop if it is sharp or getting worse.</p>' : '') +
-      '<div class="actions"><button class="btn accent big block" data-act="nextmove">' + (lastLeft ? 'Finish block' : 'Next move') + ' ' + ic('arrow', 18) + '</button></div>';
+      '<div class="actions"><button class="btn accent big block" data-act="nextmove">' + (lastLeft ? 'Finish block' : 'Next move') + ' ' + ic('arrow', 18) + '</button></div>' +
+      '<div class="actions two"><button class="btn block" data-act="backset">' + ic('back', 16) + ' Back to sets</button><button class="btn block" data-act="undomove">Mark as not done</button></div>';
   } else {
     ctl = painRow + '<div class="actions"><button class="btn accent big block" data-act="nextmove">' + (lastLeft ? 'Done. Finish block' : 'Done') + ' ' + ic('check', 18) + '</button></div>';
   }
@@ -2158,6 +2161,11 @@ document.addEventListener('click', async e => {
       for (let k = 1; k <= items.length; k++) { const j = (s.idx + k) % items.length; if (!s.data[items[j].id]) { nx = j; break; } }
       s.idx = nx; initMove(); renderOverlay(true); window.scrollTo(0, 0); savePartial();
       break;
+    }
+    case 'backset': {
+      const s = S.session; const last = s.sets.pop();
+      if (last) { s.reps = last.r; if (last.kg) s.kg = last.kg; s.feel = last.pl ? 'pain' : 'ok'; s.pain = last.pl || 5; }
+      s.stage = 'sets'; renderOverlay(); break;
     }
     case 'undomove': {
       const s = S.session; const c = curMove(); delete s.data[c.it.id]; delete s.prog[c.it.id]; initMove(); renderOverlay(); savePartial(); showToast('Marked as not done'); break;
