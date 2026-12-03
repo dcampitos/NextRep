@@ -678,6 +678,8 @@ select.input option{background:#151B38;color:var(--ink)}
 .drsel label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .drsel select{appearance:none;-webkit-appearance:none;min-width:170px;min-height:44px;padding:0 40px 0 16px;border-radius:999px;border:1px solid var(--bd);background:var(--glass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center;color:var(--ink,#fff);font:700 15px var(--body);color-scheme:dark}
 .drsel select option{background:#10162F;color:#fff}
+
+.setc .sdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:6px;vertical-align:middle;border:1.5px solid #fff}
 </style>
 </head><body><div id="app"></div>
 <div id="sp" role="status" aria-label="Loading NextRep"><div class="sp-aur"><i></i><i></i><i></i></div><div class="sp-stack"><div class="sp-rip"><s></s><s></s><s></s><b>NR</b></div><div class="sp-word"><span class="n" style="animation-delay:250ms">N</span><span class="n" style="animation-delay:320ms">E</span><span class="n" style="animation-delay:390ms">X</span><span class="n" style="animation-delay:460ms">T</span><span style="animation-delay:530ms">R</span><span style="animation-delay:600ms">E</span><span style="animation-delay:670ms">P</span><span class="d" style="animation-delay:740ms"></span></div><div class="sp-tag">Rehab, one rep at a time</div><div class="sp-slide"></div><div class="sp-msgs"><span>Warming up…</span><span>Loading your blocks…</span><span>Ready to move</span></div></div></div><script>(function(){var s=document.getElementById("sp");if(!s)return;s.addEventListener("click",function(){s.classList.add("sp-skip")});setTimeout(function(){if(s&&s.parentNode)s.parentNode.removeChild(s)},3800)})();</script>
@@ -1619,7 +1621,7 @@ function sessionView() {
     let sc = '';
     for (let i = 0; i < it.sets; i++) {
       const dn = s.sets[i];
-      sc += '<div class="setc' + (dn ? ' done' : i === s.sets.length ? ' now' : '') + '">SET ' + (i + 1) + '<b>' + (dn ? (it.weighted && dn.kg ? dn.r + ' × ' + dn.kg + 'kg' : dn.r + (it.unit === 'sec' ? 's' : '')) : '–') + '</b></div>';
+      sc += '<div class="setc' + (dn ? ' done' : i === s.sets.length ? ' now' : '') + '">SET ' + (i + 1) + '<b>' + (dn ? (it.weighted && dn.kg ? dn.r + ' × ' + dn.kg + 'kg' : dn.r + (it.unit === 'sec' ? 's' : '')) : '–') + (dn && dn.pl ? '<i class="sdot" style="background:' + painCol(dn.pl) + '" title="Pain ' + dn.pl + ' out of 10"></i>' : '') + '</b></div>';
     }
     const unitLbl = it.unit === 'sec' ? 'seconds' : it.unit === 'each' ? 'reps each side' : 'reps';
     ctl = '<div class="sets">' + sc + '</div><div class="steps"' + (it.weighted ? '' : ' style="grid-template-columns:1fr"') + '>' +
@@ -2137,14 +2139,17 @@ document.addEventListener('click', async e => {
     case 'adj': { const s = S.session; const k = d.k; const dl = Number(d.d); s[k] = Math.max(k === 'kg' ? 0 : 1, Math.round((s[k] + dl) * 10) / 10); renderOverlay(); break; }
     case 'logset': {
       const s = S.session; const c = curMove();
-      s.sets.push({ r: s.reps, kg: c.it.weighted ? s.kg : 0 });
+      const pl = s.feel === 'pain' ? (s.pain || 5) : 0;
+      s.sets.push({ r: s.reps, kg: c.it.weighted ? s.kg : 0, pl: pl });
+      if (pl) showToast('Pain ' + pl + '/10 saved for set ' + s.sets.length);
+      s.feel = 'ok'; s.pain = 5;
       if (s.sets.length >= c.it.sets) s.stage = 'feel';
       renderOverlay(); break;
     }
     case 'feel': S.session.feel = d.v; renderOverlay(); break;
     case 'nextmove': {
       const s = S.session; const c = curMove();
-      s.data[c.it.id] = c.it.unit === 'check' ? { sets: [], feel: s.feel === 'pain' ? 'pain' : 'ok', pain: s.feel === 'pain', lvl: s.feel === 'pain' ? (s.pain || 5) : 0 } : { sets: s.sets, feel: s.feel, pain: s.feel === 'pain', lvl: s.feel === 'pain' ? (s.pain || 5) : 0 };
+      s.data[c.it.id] = c.it.unit === 'check' ? { sets: [], feel: s.feel === 'pain' ? 'pain' : 'ok', pain: s.feel === 'pain', lvl: s.feel === 'pain' ? (s.pain || 5) : 0 } : (() => { const spl = Math.max.apply(null, [0].concat(s.sets.map(x => x.pl || 0))); const lv = Math.max(spl, s.feel === 'pain' ? (s.pain || 5) : 0); const pn = lv > 0 || s.feel === 'pain'; return { sets: s.sets, feel: pn ? 'pain' : s.feel, pain: pn, lvl: lv }; })();
       const items = c.b.items;
       if (Object.keys(s.data).length >= items.length) { finishBlock(); break; }
       let nx = -1;
