@@ -673,6 +673,11 @@ select.input option{background:#151B38;color:var(--ink)}
 .blk .bmv .rowx:last-child{border-bottom:0}
 
 .painrow.top{margin:12px 0 4px;border-color:rgba(255,198,83,.6)!important;background:rgba(255,198,83,.08)!important}
+
+.drsel{display:flex;align-items:center;gap:10px}
+.drsel label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.drsel select{appearance:none;-webkit-appearance:none;min-width:170px;min-height:44px;padding:0 40px 0 16px;border-radius:999px;border:1px solid var(--bd);background:var(--glass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center;color:var(--ink,#fff);font:700 15px var(--body);color-scheme:dark}
+.drsel select option{background:#10162F;color:#fff}
 </style>
 </head><body><div id="app"></div>
 <div id="sp" role="status" aria-label="Loading NextRep"><div class="sp-aur"><i></i><i></i><i></i></div><div class="sp-stack"><div class="sp-rip"><s></s><s></s><s></s><b>NR</b></div><div class="sp-word"><span class="n" style="animation-delay:250ms">N</span><span class="n" style="animation-delay:320ms">E</span><span class="n" style="animation-delay:390ms">X</span><span class="n" style="animation-delay:460ms">T</span><span style="animation-delay:530ms">R</span><span style="animation-delay:600ms">E</span><span style="animation-delay:670ms">P</span><span class="d" style="animation-delay:740ms"></span></div><div class="sp-tag">Rehab, one rep at a time</div><div class="sp-slide"></div><div class="sp-msgs"><span>Warming up…</span><span>Loading your blocks…</span><span>Ready to move</span></div></div></div><script>(function(){var s=document.getElementById("sp");if(!s)return;s.addEventListener("click",function(){s.classList.add("sp-skip")});setTimeout(function(){if(s&&s.parentNode)s.parentNode.removeChild(s)},3800)})();</script>
@@ -1786,7 +1791,7 @@ function dashChart(ids, days, t) {
 }
 function dashRangeBar(w) {
   const R = S.dashRange || { key: '2w' };
-  const chips = '<div class="dchips" role="group" aria-label="Date range">' + DASH_PRESETS.map(p => '<button data-act="dashrange" data-k="' + p[0] + '" aria-pressed="' + (R.key === p[0]) + '">' + p[1] + '</button>').join('') + '</div>';
+  const chips = '<div class="drsel"><label for="dr_sel">Range</label><select id="dr_sel" aria-label="Date range">' + DASH_PRESETS.map(p => '<option value="' + p[0] + '"' + (R.key === p[0] ? ' selected' : '') + '>' + p[1] + '</option>').join('') + '</select></div>';
   let custom = '';
   if (R.key === 'custom') {
     const from = R.from || dstr(w.days[0]), to = R.to || dstr(w.days[w.days.length - 1]);
@@ -2043,7 +2048,8 @@ document.addEventListener('input', e => {
   if (t.dataset.rerender) renderModal();
 });
 document.addEventListener('change', e => {
-  const t0 = e.target; if (t0 && t0.dataset && t0.dataset.file) {
+  const t0 = e.target;
+  if (t0 && t0.id === 'dr_sel') { S.dashRange = { key: t0.value }; S.dashOff = 0; render(); return; } if (t0 && t0.dataset && t0.dataset.file) {
     const kind = t0.dataset.file, file = t0.files && t0.files[0]; t0.value = '';
     if (kind === 'logo') readImage(file, 320, true, u => { if (S.draft) { S.draft.logo = u; renderModal(); } });
     else if (kind === 'mephoto') readImage(file, 192, false, async u => {
