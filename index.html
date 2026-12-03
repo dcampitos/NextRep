@@ -680,6 +680,8 @@ select.input option{background:#151B38;color:var(--ink)}
 .drsel select option{background:#10162F;color:#fff}
 
 .setc .sdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:6px;vertical-align:middle;border:1.5px solid #fff}
+button.dd{border:0;padding:0;cursor:pointer;font-family:inherit;border-radius:inherit}
+button.dd:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
 </style>
 </head><body><div id="app"></div>
 <div id="sp" role="status" aria-label="Loading NextRep"><div class="sp-aur"><i></i><i></i><i></i></div><div class="sp-stack"><div class="sp-rip"><s></s><s></s><s></s><b>NR</b></div><div class="sp-word"><span class="n" style="animation-delay:250ms">N</span><span class="n" style="animation-delay:320ms">E</span><span class="n" style="animation-delay:390ms">X</span><span class="n" style="animation-delay:460ms">T</span><span style="animation-delay:530ms">R</span><span style="animation-delay:600ms">E</span><span style="animation-delay:670ms">P</span><span class="d" style="animation-delay:740ms"></span></div><div class="sp-tag">Rehab, one rep at a time</div><div class="sp-slide"></div><div class="sp-msgs"><span>Warming up…</span><span>Loading your blocks…</span><span>Ready to move</span></div></div></div><script>(function(){var s=document.getElementById("sp");if(!s)return;s.addEventListener("click",function(){s.classList.add("sp-skip")});setTimeout(function(){if(s&&s.parentNode)s.parentNode.removeChild(s)},3800)})();</script>
@@ -1823,7 +1825,7 @@ function dashView(ids) {
       const al = esc(P.name) + ', ' + DAYS[(d.getDay() + 6) % 7] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ': ' + lbl + (pain ? ', pain flagged' : '');
       const pk = pain ? Math.max.apply(null, fl.filter(f => f.ds === s).map(f => f.lvl || 0)) : 0, pc = fl.filter(f => f.ds === s).length;
       if (pain) return '<button class="dd ' + c + (s === t ? ' tdy' : '') + ' hasp" data-act="daydetail" data-id="' + id + '" data-ds="' + s + '" aria-label="' + al + '. Open details">' + g + '<i class="pn" style="background:' + painCol(pk) + ';color:' + painInk(pk) + '">' + pc + '</i></button>';
-      return '<div class="dd ' + c + (s === t ? ' tdy' : '') + '" role="img" aria-label="' + al + '">' + g + '</div>';
+      return '<button class="dd ' + c + (s === t ? ' tdy' : '') + '" data-act="daydetail" data-id="' + id + '" data-ds="' + s + '" aria-label="' + al + '. Open details">' + g + '</button>';
     }).join('');
     return { id: id, P: P, missed: missed, done: done, planned: planned, moved: moved, cells: cells };
   }).sort((x, y) => y.missed - x.missed || x.P.name.localeCompare(y.P.name)) : [];
